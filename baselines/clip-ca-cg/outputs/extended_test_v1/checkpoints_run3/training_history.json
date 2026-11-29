@@ -1,0 +1,3942 @@
+[
+  {
+    "epoch": 1,
+    "loss": 1.319070185075339,
+    "selection_score": 0.5197186215080953,
+    "seconds": 51.01989389999653,
+    "validation": {
+      "aspects": [
+        "product_quality",
+        "functionality",
+        "performance",
+        "design",
+        "aesthetics",
+        "sensory_experience",
+        "value",
+        "packaging",
+        "seller_service",
+        "accuracy_of_description"
+      ],
+      "sentiments": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "threshold": 0.25,
+      "category_detection": {
+        "count": 177,
+        "accuracy": 0.02824858757062147,
+        "accuracy_definition": "exact_label_set_match",
+        "labels": [
+          "product_quality",
+          "functionality",
+          "performance",
+          "design",
+          "aesthetics",
+          "sensory_experience",
+          "value",
+          "packaging",
+          "seller_service",
+          "accuracy_of_description"
+        ],
+        "macro_precision": 0.41745552311213413,
+        "macro_recall": 0.7141886869580367,
+        "macro_f1": 0.5102470358598817,
+        "micro_f1": 0.566953797963978,
+        "support": [
+          77,
+          12,
+          101,
+          35,
+          38,
+          45,
+          34,
+          40,
+          20,
+          50
+        ],
+        "per_label": {
+          "product_quality": {
+            "precision": 0.6194690265486725,
+            "recall": 0.9090909090909091,
+            "f1": 0.7368421052631579,
+            "support": 77,
+            "tp": 70,
+            "fp": 43,
+            "fn": 7,
+            "tn": 57
+          },
+          "functionality": {
+            "precision": 0.07692307692307693,
+            "recall": 0.25,
+            "f1": 0.11764705882352941,
+            "support": 12,
+            "tp": 3,
+            "fp": 36,
+            "fn": 9,
+            "tn": 129
+          },
+          "performance": {
+            "precision": 0.6558441558441559,
+            "recall": 1.0,
+            "f1": 0.792156862745098,
+            "support": 101,
+            "tp": 101,
+            "fp": 53,
+            "fn": 0,
+            "tn": 23
+          },
+          "design": {
+            "precision": 0.2967032967032967,
+            "recall": 0.7714285714285715,
+            "f1": 0.42857142857142855,
+            "support": 35,
+            "tp": 27,
+            "fp": 64,
+            "fn": 8,
+            "tn": 78
+          },
+          "aesthetics": {
+            "precision": 0.3880597014925373,
+            "recall": 0.6842105263157895,
+            "f1": 0.49523809523809526,
+            "support": 38,
+            "tp": 26,
+            "fp": 41,
+            "fn": 12,
+            "tn": 98
+          },
+          "sensory_experience": {
+            "precision": 0.5753424657534246,
+            "recall": 0.9333333333333333,
+            "f1": 0.711864406779661,
+            "support": 45,
+            "tp": 42,
+            "fp": 31,
+            "fn": 3,
+            "tn": 101
+          },
+          "value": {
+            "precision": 0.2602739726027397,
+            "recall": 0.5588235294117647,
+            "f1": 0.35514018691588783,
+            "support": 34,
+            "tp": 19,
+            "fp": 54,
+            "fn": 15,
+            "tn": 89
+          },
+          "packaging": {
+            "precision": 0.2671232876712329,
+            "recall": 0.975,
+            "f1": 0.41935483870967744,
+            "support": 40,
+            "tp": 39,
+            "fp": 107,
+            "fn": 1,
+            "tn": 30
+          },
+          "seller_service": {
+            "precision": 0.5454545454545454,
+            "recall": 0.6,
+            "f1": 0.5714285714285714,
+            "support": 20,
+            "tp": 12,
+            "fp": 10,
+            "fn": 8,
+            "tn": 147
+          },
+          "accuracy_of_description": {
+            "precision": 0.48936170212765956,
+            "recall": 0.46,
+            "f1": 0.4742268041237113,
+            "support": 50,
+            "tp": 23,
+            "fp": 24,
+            "fn": 27,
+            "tn": 103
+          }
+        },
+        "multilabel_confusion_matrices": [
+          [
+            [
+              57,
+              43
+            ],
+            [
+              7,
+              70
+            ]
+          ],
+          [
+            [
+              129,
+              36
+            ],
+            [
+              9,
+              3
+            ]
+          ],
+          [
+            [
+              23,
+              53
+            ],
+            [
+              0,
+              101
+            ]
+          ],
+          [
+            [
+              78,
+              64
+            ],
+            [
+              8,
+              27
+            ]
+          ],
+          [
+            [
+              98,
+              41
+            ],
+            [
+              12,
+              26
+            ]
+          ],
+          [
+            [
+              101,
+              31
+            ],
+            [
+              3,
+              42
+            ]
+          ],
+          [
+            [
+              89,
+              54
+            ],
+            [
+              15,
+              19
+            ]
+          ],
+          [
+            [
+              30,
+              107
+            ],
+            [
+              1,
+              39
+            ]
+          ],
+          [
+            [
+              147,
+              10
+            ],
+            [
+              8,
+              12
+            ]
+          ],
+          [
+            [
+              103,
+              24
+            ],
+            [
+              27,
+              23
+            ]
+          ]
+        ],
+        "per_category": {
+          "product_quality": {
+            "precision": 0.6194690265486725,
+            "recall": 0.9090909090909091,
+            "f1": 0.7368421052631579,
+            "support": 77,
+            "tp": 70,
+            "fp": 43,
+            "fn": 7,
+            "tn": 57
+          },
+          "functionality": {
+            "precision": 0.07692307692307693,
+            "recall": 0.25,
+            "f1": 0.11764705882352941,
+            "support": 12,
+            "tp": 3,
+            "fp": 36,
+            "fn": 9,
+            "tn": 129
+          },
+          "performance": {
+            "precision": 0.6558441558441559,
+            "recall": 1.0,
+            "f1": 0.792156862745098,
+            "support": 101,
+            "tp": 101,
+            "fp": 53,
+            "fn": 0,
+            "tn": 23
+          },
+          "design": {
+            "precision": 0.2967032967032967,
+            "recall": 0.7714285714285715,
+            "f1": 0.42857142857142855,
+            "support": 35,
+            "tp": 27,
+            "fp": 64,
+            "fn": 8,
+            "tn": 78
+          },
+          "aesthetics": {
+            "precision": 0.3880597014925373,
+            "recall": 0.6842105263157895,
+            "f1": 0.49523809523809526,
+            "support": 38,
+            "tp": 26,
+            "fp": 41,
+            "fn": 12,
+            "tn": 98
+          },
+          "sensory_experience": {
+            "precision": 0.5753424657534246,
+            "recall": 0.9333333333333333,
+            "f1": 0.711864406779661,
+            "support": 45,
+            "tp": 42,
+            "fp": 31,
+            "fn": 3,
+            "tn": 101
+          },
+          "value": {
+            "precision": 0.2602739726027397,
+            "recall": 0.5588235294117647,
+            "f1": 0.35514018691588783,
+            "support": 34,
+            "tp": 19,
+            "fp": 54,
+            "fn": 15,
+            "tn": 89
+          },
+          "packaging": {
+            "precision": 0.2671232876712329,
+            "recall": 0.975,
+            "f1": 0.41935483870967744,
+            "support": 40,
+            "tp": 39,
+            "fp": 107,
+            "fn": 1,
+            "tn": 30
+          },
+          "seller_service": {
+            "precision": 0.5454545454545454,
+            "recall": 0.6,
+            "f1": 0.5714285714285714,
+            "support": 20,
+            "tp": 12,
+            "fp": 10,
+            "fn": 8,
+            "tn": 147
+          },
+          "accuracy_of_description": {
+            "precision": 0.48936170212765956,
+            "recall": 0.46,
+            "f1": 0.4742268041237113,
+            "support": 50,
+            "tp": 23,
+            "fp": 24,
+            "fn": 27,
+            "tn": 103
+          }
+        }
+      },
+      "gold_category_sentiment": {
+        "count": 452,
+        "accuracy": 0.7765486725663717,
+        "macro_precision": 0.509428671573782,
+        "macro_recall": 0.5521367521367521,
+        "macro_f1": 0.5291902071563088,
+        "support": [
+          135,
+          44,
+          273
+        ],
+        "confusion_matrix": [
+          [
+            99,
+            0,
+            36
+          ],
+          [
+            15,
+            0,
+            29
+          ],
+          [
+            21,
+            0,
+            252
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "epoch": 2,
+    "loss": 1.0624118185010853,
+    "selection_score": 0.5630219784647377,
+    "seconds": 48.81670500000473,
+    "validation": {
+      "aspects": [
+        "product_quality",
+        "functionality",
+        "performance",
+        "design",
+        "aesthetics",
+        "sensory_experience",
+        "value",
+        "packaging",
+        "seller_service",
+        "accuracy_of_description"
+      ],
+      "sentiments": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "threshold": 0.30000000000000004,
+      "category_detection": {
+        "count": 177,
+        "accuracy": 0.07344632768361582,
+        "accuracy_definition": "exact_label_set_match",
+        "labels": [
+          "product_quality",
+          "functionality",
+          "performance",
+          "design",
+          "aesthetics",
+          "sensory_experience",
+          "value",
+          "packaging",
+          "seller_service",
+          "accuracy_of_description"
+        ],
+        "macro_precision": 0.5199660586045025,
+        "macro_recall": 0.7095763359175369,
+        "macro_f1": 0.5804269722881006,
+        "micro_f1": 0.6469534050179212,
+        "support": [
+          77,
+          12,
+          101,
+          35,
+          38,
+          45,
+          34,
+          40,
+          20,
+          50
+        ],
+        "per_label": {
+          "product_quality": {
+            "precision": 0.6517857142857143,
+            "recall": 0.948051948051948,
+            "f1": 0.7724867724867724,
+            "support": 77,
+            "tp": 73,
+            "fp": 39,
+            "fn": 4,
+            "tn": 61
+          },
+          "functionality": {
+            "precision": 0.07692307692307693,
+            "recall": 0.3333333333333333,
+            "f1": 0.125,
+            "support": 12,
+            "tp": 4,
+            "fp": 48,
+            "fn": 8,
+            "tn": 117
+          },
+          "performance": {
+            "precision": 0.868421052631579,
+            "recall": 0.9801980198019802,
+            "f1": 0.9209302325581395,
+            "support": 101,
+            "tp": 99,
+            "fp": 15,
+            "fn": 2,
+            "tn": 61
+          },
+          "design": {
+            "precision": 0.375,
+            "recall": 0.6857142857142857,
+            "f1": 0.48484848484848486,
+            "support": 35,
+            "tp": 24,
+            "fp": 40,
+            "fn": 11,
+            "tn": 102
+          },
+          "aesthetics": {
+            "precision": 0.5111111111111111,
+            "recall": 0.6052631578947368,
+            "f1": 0.5542168674698795,
+            "support": 38,
+            "tp": 23,
+            "fp": 22,
+            "fn": 15,
+            "tn": 117
+          },
+          "sensory_experience": {
+            "precision": 0.7818181818181819,
+            "recall": 0.9555555555555556,
+            "f1": 0.86,
+            "support": 45,
+            "tp": 43,
+            "fp": 12,
+            "fn": 2,
+            "tn": 120
+          },
+          "value": {
+            "precision": 0.4375,
+            "recall": 0.6176470588235294,
+            "f1": 0.5121951219512195,
+            "support": 34,
+            "tp": 21,
+            "fp": 27,
+            "fn": 13,
+            "tn": 116
+          },
+          "packaging": {
+            "precision": 0.33043478260869563,
+            "recall": 0.95,
+            "f1": 0.49032258064516127,
+            "support": 40,
+            "tp": 38,
+            "fp": 77,
+            "fn": 2,
+            "tn": 60
+          },
+          "seller_service": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "support": 20,
+            "tp": 10,
+            "fp": 10,
+            "fn": 10,
+            "tn": 147
+          },
+          "accuracy_of_description": {
+            "precision": 0.6666666666666666,
+            "recall": 0.52,
+            "f1": 0.5842696629213483,
+            "support": 50,
+            "tp": 26,
+            "fp": 13,
+            "fn": 24,
+            "tn": 114
+          }
+        },
+        "multilabel_confusion_matrices": [
+          [
+            [
+              61,
+              39
+            ],
+            [
+              4,
+              73
+            ]
+          ],
+          [
+            [
+              117,
+              48
+            ],
+            [
+              8,
+              4
+            ]
+          ],
+          [
+            [
+              61,
+              15
+            ],
+            [
+              2,
+              99
+            ]
+          ],
+          [
+            [
+              102,
+              40
+            ],
+            [
+              11,
+              24
+            ]
+          ],
+          [
+            [
+              117,
+              22
+            ],
+            [
+              15,
+              23
+            ]
+          ],
+          [
+            [
+              120,
+              12
+            ],
+            [
+              2,
+              43
+            ]
+          ],
+          [
+            [
+              116,
+              27
+            ],
+            [
+              13,
+              21
+            ]
+          ],
+          [
+            [
+              60,
+              77
+            ],
+            [
+              2,
+              38
+            ]
+          ],
+          [
+            [
+              147,
+              10
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          [
+            [
+              114,
+              13
+            ],
+            [
+              24,
+              26
+            ]
+          ]
+        ],
+        "per_category": {
+          "product_quality": {
+            "precision": 0.6517857142857143,
+            "recall": 0.948051948051948,
+            "f1": 0.7724867724867724,
+            "support": 77,
+            "tp": 73,
+            "fp": 39,
+            "fn": 4,
+            "tn": 61
+          },
+          "functionality": {
+            "precision": 0.07692307692307693,
+            "recall": 0.3333333333333333,
+            "f1": 0.125,
+            "support": 12,
+            "tp": 4,
+            "fp": 48,
+            "fn": 8,
+            "tn": 117
+          },
+          "performance": {
+            "precision": 0.868421052631579,
+            "recall": 0.9801980198019802,
+            "f1": 0.9209302325581395,
+            "support": 101,
+            "tp": 99,
+            "fp": 15,
+            "fn": 2,
+            "tn": 61
+          },
+          "design": {
+            "precision": 0.375,
+            "recall": 0.6857142857142857,
+            "f1": 0.48484848484848486,
+            "support": 35,
+            "tp": 24,
+            "fp": 40,
+            "fn": 11,
+            "tn": 102
+          },
+          "aesthetics": {
+            "precision": 0.5111111111111111,
+            "recall": 0.6052631578947368,
+            "f1": 0.5542168674698795,
+            "support": 38,
+            "tp": 23,
+            "fp": 22,
+            "fn": 15,
+            "tn": 117
+          },
+          "sensory_experience": {
+            "precision": 0.7818181818181819,
+            "recall": 0.9555555555555556,
+            "f1": 0.86,
+            "support": 45,
+            "tp": 43,
+            "fp": 12,
+            "fn": 2,
+            "tn": 120
+          },
+          "value": {
+            "precision": 0.4375,
+            "recall": 0.6176470588235294,
+            "f1": 0.5121951219512195,
+            "support": 34,
+            "tp": 21,
+            "fp": 27,
+            "fn": 13,
+            "tn": 116
+          },
+          "packaging": {
+            "precision": 0.33043478260869563,
+            "recall": 0.95,
+            "f1": 0.49032258064516127,
+            "support": 40,
+            "tp": 38,
+            "fp": 77,
+            "fn": 2,
+            "tn": 60
+          },
+          "seller_service": {
+            "precision": 0.5,
+            "recall": 0.5,
+            "f1": 0.5,
+            "support": 20,
+            "tp": 10,
+            "fp": 10,
+            "fn": 10,
+            "tn": 147
+          },
+          "accuracy_of_description": {
+            "precision": 0.6666666666666666,
+            "recall": 0.52,
+            "f1": 0.5842696629213483,
+            "support": 50,
+            "tp": 26,
+            "fp": 13,
+            "fn": 24,
+            "tn": 114
+          }
+        }
+      },
+      "gold_category_sentiment": {
+        "count": 452,
+        "accuracy": 0.7920353982300885,
+        "macro_precision": 0.5185657814642876,
+        "macro_recall": 0.5756613756613757,
+        "macro_f1": 0.5456169846413749,
+        "support": [
+          135,
+          44,
+          273
+        ],
+        "confusion_matrix": [
+          [
+            111,
+            0,
+            24
+          ],
+          [
+            14,
+            0,
+            30
+          ],
+          [
+            26,
+            0,
+            247
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "epoch": 3,
+    "loss": 0.9265840844497368,
+    "selection_score": 0.5627871761302115,
+    "seconds": 44.66552489998867,
+    "validation": {
+      "aspects": [
+        "product_quality",
+        "functionality",
+        "performance",
+        "design",
+        "aesthetics",
+        "sensory_experience",
+        "value",
+        "packaging",
+        "seller_service",
+        "accuracy_of_description"
+      ],
+      "sentiments": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "threshold": 0.35,
+      "category_detection": {
+        "count": 177,
+        "accuracy": 0.1807909604519774,
+        "accuracy_definition": "exact_label_set_match",
+        "labels": [
+          "product_quality",
+          "functionality",
+          "performance",
+          "design",
+          "aesthetics",
+          "sensory_experience",
+          "value",
+          "packaging",
+          "seller_service",
+          "accuracy_of_description"
+        ],
+        "macro_precision": 0.5418457489172932,
+        "macro_recall": 0.6851528696213274,
+        "macro_f1": 0.5911507035288003,
+        "micro_f1": 0.6724137931034483,
+        "support": [
+          77,
+          12,
+          101,
+          35,
+          38,
+          45,
+          34,
+          40,
+          20,
+          50
+        ],
+        "per_label": {
+          "product_quality": {
+            "precision": 0.75,
+            "recall": 0.8961038961038961,
+            "f1": 0.8165680473372781,
+            "support": 77,
+            "tp": 69,
+            "fp": 23,
+            "fn": 8,
+            "tn": 77
+          },
+          "functionality": {
+            "precision": 0.07272727272727272,
+            "recall": 0.3333333333333333,
+            "f1": 0.11940298507462686,
+            "support": 12,
+            "tp": 4,
+            "fp": 51,
+            "fn": 8,
+            "tn": 114
+          },
+          "performance": {
+            "precision": 0.8166666666666667,
+            "recall": 0.9702970297029703,
+            "f1": 0.8868778280542986,
+            "support": 101,
+            "tp": 98,
+            "fp": 22,
+            "fn": 3,
+            "tn": 54
+          },
+          "design": {
+            "precision": 0.4,
+            "recall": 0.6857142857142857,
+            "f1": 0.5052631578947369,
+            "support": 35,
+            "tp": 24,
+            "fp": 36,
+            "fn": 11,
+            "tn": 106
+          },
+          "aesthetics": {
+            "precision": 0.5348837209302325,
+            "recall": 0.6052631578947368,
+            "f1": 0.5679012345679012,
+            "support": 38,
+            "tp": 23,
+            "fp": 20,
+            "fn": 15,
+            "tn": 119
+          },
+          "sensory_experience": {
+            "precision": 0.82,
+            "recall": 0.9111111111111111,
+            "f1": 0.8631578947368421,
+            "support": 45,
+            "tp": 41,
+            "fp": 9,
+            "fn": 4,
+            "tn": 123
+          },
+          "value": {
+            "precision": 0.4727272727272727,
+            "recall": 0.7647058823529411,
+            "f1": 0.5842696629213483,
+            "support": 34,
+            "tp": 26,
+            "fp": 29,
+            "fn": 8,
+            "tn": 114
+          },
+          "packaging": {
+            "precision": 0.5967741935483871,
+            "recall": 0.925,
+            "f1": 0.7254901960784313,
+            "support": 40,
+            "tp": 37,
+            "fp": 25,
+            "fn": 3,
+            "tn": 112
+          },
+          "seller_service": {
+            "precision": 0.3157894736842105,
+            "recall": 0.3,
+            "f1": 0.3076923076923077,
+            "support": 20,
+            "tp": 6,
+            "fp": 13,
+            "fn": 14,
+            "tn": 144
+          },
+          "accuracy_of_description": {
+            "precision": 0.6388888888888888,
+            "recall": 0.46,
+            "f1": 0.5348837209302325,
+            "support": 50,
+            "tp": 23,
+            "fp": 13,
+            "fn": 27,
+            "tn": 114
+          }
+        },
+        "multilabel_confusion_matrices": [
+          [
+            [
+              77,
+              23
+            ],
+            [
+              8,
+              69
+            ]
+          ],
+          [
+            [
+              114,
+              51
+            ],
+            [
+              8,
+              4
+            ]
+          ],
+          [
+            [
+              54,
+              22
+            ],
+            [
+              3,
+              98
+            ]
+          ],
+          [
+            [
+              106,
+              36
+            ],
+            [
+              11,
+              24
+            ]
+          ],
+          [
+            [
+              119,
+              20
+            ],
+            [
+              15,
+              23
+            ]
+          ],
+          [
+            [
+              123,
+              9
+            ],
+            [
+              4,
+              41
+            ]
+          ],
+          [
+            [
+              114,
+              29
+            ],
+            [
+              8,
+              26
+            ]
+          ],
+          [
+            [
+              112,
+              25
+            ],
+            [
+              3,
+              37
+            ]
+          ],
+          [
+            [
+              144,
+              13
+            ],
+            [
+              14,
+              6
+            ]
+          ],
+          [
+            [
+              114,
+              13
+            ],
+            [
+              27,
+              23
+            ]
+          ]
+        ],
+        "per_category": {
+          "product_quality": {
+            "precision": 0.75,
+            "recall": 0.8961038961038961,
+            "f1": 0.8165680473372781,
+            "support": 77,
+            "tp": 69,
+            "fp": 23,
+            "fn": 8,
+            "tn": 77
+          },
+          "functionality": {
+            "precision": 0.07272727272727272,
+            "recall": 0.3333333333333333,
+            "f1": 0.11940298507462686,
+            "support": 12,
+            "tp": 4,
+            "fp": 51,
+            "fn": 8,
+            "tn": 114
+          },
+          "performance": {
+            "precision": 0.8166666666666667,
+            "recall": 0.9702970297029703,
+            "f1": 0.8868778280542986,
+            "support": 101,
+            "tp": 98,
+            "fp": 22,
+            "fn": 3,
+            "tn": 54
+          },
+          "design": {
+            "precision": 0.4,
+            "recall": 0.6857142857142857,
+            "f1": 0.5052631578947369,
+            "support": 35,
+            "tp": 24,
+            "fp": 36,
+            "fn": 11,
+            "tn": 106
+          },
+          "aesthetics": {
+            "precision": 0.5348837209302325,
+            "recall": 0.6052631578947368,
+            "f1": 0.5679012345679012,
+            "support": 38,
+            "tp": 23,
+            "fp": 20,
+            "fn": 15,
+            "tn": 119
+          },
+          "sensory_experience": {
+            "precision": 0.82,
+            "recall": 0.9111111111111111,
+            "f1": 0.8631578947368421,
+            "support": 45,
+            "tp": 41,
+            "fp": 9,
+            "fn": 4,
+            "tn": 123
+          },
+          "value": {
+            "precision": 0.4727272727272727,
+            "recall": 0.7647058823529411,
+            "f1": 0.5842696629213483,
+            "support": 34,
+            "tp": 26,
+            "fp": 29,
+            "fn": 8,
+            "tn": 114
+          },
+          "packaging": {
+            "precision": 0.5967741935483871,
+            "recall": 0.925,
+            "f1": 0.7254901960784313,
+            "support": 40,
+            "tp": 37,
+            "fp": 25,
+            "fn": 3,
+            "tn": 112
+          },
+          "seller_service": {
+            "precision": 0.3157894736842105,
+            "recall": 0.3,
+            "f1": 0.3076923076923077,
+            "support": 20,
+            "tp": 6,
+            "fp": 13,
+            "fn": 14,
+            "tn": 144
+          },
+          "accuracy_of_description": {
+            "precision": 0.6388888888888888,
+            "recall": 0.46,
+            "f1": 0.5348837209302325,
+            "support": 50,
+            "tp": 23,
+            "fp": 13,
+            "fn": 27,
+            "tn": 114
+          }
+        }
+      },
+      "gold_category_sentiment": {
+        "count": 452,
+        "accuracy": 0.7787610619469026,
+        "macro_precision": 0.5065546315546315,
+        "macro_recall": 0.5658390991724325,
+        "macro_f1": 0.5344236487316226,
+        "support": [
+          135,
+          44,
+          273
+        ],
+        "confusion_matrix": [
+          [
+            109,
+            0,
+            26
+          ],
+          [
+            17,
+            0,
+            27
+          ],
+          [
+            30,
+            0,
+            243
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "epoch": 4,
+    "loss": 0.8236897533774701,
+    "selection_score": 0.5757131698721785,
+    "seconds": 44.9053014999954,
+    "validation": {
+      "aspects": [
+        "product_quality",
+        "functionality",
+        "performance",
+        "design",
+        "aesthetics",
+        "sensory_experience",
+        "value",
+        "packaging",
+        "seller_service",
+        "accuracy_of_description"
+      ],
+      "sentiments": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "threshold": 0.35,
+      "category_detection": {
+        "count": 177,
+        "accuracy": 0.21468926553672316,
+        "accuracy_definition": "exact_label_set_match",
+        "labels": [
+          "product_quality",
+          "functionality",
+          "performance",
+          "design",
+          "aesthetics",
+          "sensory_experience",
+          "value",
+          "packaging",
+          "seller_service",
+          "accuracy_of_description"
+        ],
+        "macro_precision": 0.6293993062531827,
+        "macro_recall": 0.6810558045189747,
+        "macro_f1": 0.6204950865268957,
+        "micro_f1": 0.7108433734939759,
+        "support": [
+          77,
+          12,
+          101,
+          35,
+          38,
+          45,
+          34,
+          40,
+          20,
+          50
+        ],
+        "per_label": {
+          "product_quality": {
+            "precision": 0.693069306930693,
+            "recall": 0.9090909090909091,
+            "f1": 0.7865168539325843,
+            "support": 77,
+            "tp": 70,
+            "fp": 31,
+            "fn": 7,
+            "tn": 69
+          },
+          "functionality": {
+            "precision": 0.1111111111111111,
+            "recall": 0.3333333333333333,
+            "f1": 0.16666666666666666,
+            "support": 12,
+            "tp": 4,
+            "fp": 32,
+            "fn": 8,
+            "tn": 133
+          },
+          "performance": {
+            "precision": 0.9009009009009009,
+            "recall": 0.9900990099009901,
+            "f1": 0.9433962264150944,
+            "support": 101,
+            "tp": 100,
+            "fp": 11,
+            "fn": 1,
+            "tn": 65
+          },
+          "design": {
+            "precision": 0.5,
+            "recall": 0.6285714285714286,
+            "f1": 0.5569620253164557,
+            "support": 35,
+            "tp": 22,
+            "fp": 22,
+            "fn": 13,
+            "tn": 120
+          },
+          "aesthetics": {
+            "precision": 0.43103448275862066,
+            "recall": 0.6578947368421053,
+            "f1": 0.5208333333333334,
+            "support": 38,
+            "tp": 25,
+            "fp": 33,
+            "fn": 13,
+            "tn": 106
+          },
+          "sensory_experience": {
+            "precision": 0.7924528301886793,
+            "recall": 0.9333333333333333,
+            "f1": 0.8571428571428571,
+            "support": 45,
+            "tp": 42,
+            "fp": 11,
+            "fn": 3,
+            "tn": 121
+          },
+          "value": {
+            "precision": 0.8333333333333334,
+            "recall": 0.5882352941176471,
+            "f1": 0.6896551724137931,
+            "support": 34,
+            "tp": 20,
+            "fp": 4,
+            "fn": 14,
+            "tn": 139
+          },
+          "packaging": {
+            "precision": 0.5797101449275363,
+            "recall": 1.0,
+            "f1": 0.7339449541284404,
+            "support": 40,
+            "tp": 40,
+            "fp": 29,
+            "fn": 0,
+            "tn": 108
+          },
+          "seller_service": {
+            "precision": 0.8333333333333334,
+            "recall": 0.25,
+            "f1": 0.38461538461538464,
+            "support": 20,
+            "tp": 5,
+            "fp": 1,
+            "fn": 15,
+            "tn": 156
+          },
+          "accuracy_of_description": {
+            "precision": 0.6190476190476191,
+            "recall": 0.52,
+            "f1": 0.5652173913043478,
+            "support": 50,
+            "tp": 26,
+            "fp": 16,
+            "fn": 24,
+            "tn": 111
+          }
+        },
+        "multilabel_confusion_matrices": [
+          [
+            [
+              69,
+              31
+            ],
+            [
+              7,
+              70
+            ]
+          ],
+          [
+            [
+              133,
+              32
+            ],
+            [
+              8,
+              4
+            ]
+          ],
+          [
+            [
+              65,
+              11
+            ],
+            [
+              1,
+              100
+            ]
+          ],
+          [
+            [
+              120,
+              22
+            ],
+            [
+              13,
+              22
+            ]
+          ],
+          [
+            [
+              106,
+              33
+            ],
+            [
+              13,
+              25
+            ]
+          ],
+          [
+            [
+              121,
+              11
+            ],
+            [
+              3,
+              42
+            ]
+          ],
+          [
+            [
+              139,
+              4
+            ],
+            [
+              14,
+              20
+            ]
+          ],
+          [
+            [
+              108,
+              29
+            ],
+            [
+              0,
+              40
+            ]
+          ],
+          [
+            [
+              156,
+              1
+            ],
+            [
+              15,
+              5
+            ]
+          ],
+          [
+            [
+              111,
+              16
+            ],
+            [
+              24,
+              26
+            ]
+          ]
+        ],
+        "per_category": {
+          "product_quality": {
+            "precision": 0.693069306930693,
+            "recall": 0.9090909090909091,
+            "f1": 0.7865168539325843,
+            "support": 77,
+            "tp": 70,
+            "fp": 31,
+            "fn": 7,
+            "tn": 69
+          },
+          "functionality": {
+            "precision": 0.1111111111111111,
+            "recall": 0.3333333333333333,
+            "f1": 0.16666666666666666,
+            "support": 12,
+            "tp": 4,
+            "fp": 32,
+            "fn": 8,
+            "tn": 133
+          },
+          "performance": {
+            "precision": 0.9009009009009009,
+            "recall": 0.9900990099009901,
+            "f1": 0.9433962264150944,
+            "support": 101,
+            "tp": 100,
+            "fp": 11,
+            "fn": 1,
+            "tn": 65
+          },
+          "design": {
+            "precision": 0.5,
+            "recall": 0.6285714285714286,
+            "f1": 0.5569620253164557,
+            "support": 35,
+            "tp": 22,
+            "fp": 22,
+            "fn": 13,
+            "tn": 120
+          },
+          "aesthetics": {
+            "precision": 0.43103448275862066,
+            "recall": 0.6578947368421053,
+            "f1": 0.5208333333333334,
+            "support": 38,
+            "tp": 25,
+            "fp": 33,
+            "fn": 13,
+            "tn": 106
+          },
+          "sensory_experience": {
+            "precision": 0.7924528301886793,
+            "recall": 0.9333333333333333,
+            "f1": 0.8571428571428571,
+            "support": 45,
+            "tp": 42,
+            "fp": 11,
+            "fn": 3,
+            "tn": 121
+          },
+          "value": {
+            "precision": 0.8333333333333334,
+            "recall": 0.5882352941176471,
+            "f1": 0.6896551724137931,
+            "support": 34,
+            "tp": 20,
+            "fp": 4,
+            "fn": 14,
+            "tn": 139
+          },
+          "packaging": {
+            "precision": 0.5797101449275363,
+            "recall": 1.0,
+            "f1": 0.7339449541284404,
+            "support": 40,
+            "tp": 40,
+            "fp": 29,
+            "fn": 0,
+            "tn": 108
+          },
+          "seller_service": {
+            "precision": 0.8333333333333334,
+            "recall": 0.25,
+            "f1": 0.38461538461538464,
+            "support": 20,
+            "tp": 5,
+            "fp": 1,
+            "fn": 15,
+            "tn": 156
+          },
+          "accuracy_of_description": {
+            "precision": 0.6190476190476191,
+            "recall": 0.52,
+            "f1": 0.5652173913043478,
+            "support": 50,
+            "tp": 26,
+            "fp": 16,
+            "fn": 24,
+            "tn": 111
+          }
+        }
+      },
+      "gold_category_sentiment": {
+        "count": 452,
+        "accuracy": 0.7787610619469026,
+        "macro_precision": 0.5235376448700224,
+        "macro_recall": 0.5458689458689459,
+        "macro_f1": 0.5309312532174612,
+        "support": [
+          135,
+          44,
+          273
+        ],
+        "confusion_matrix": [
+          [
+            93,
+            2,
+            40
+          ],
+          [
+            12,
+            0,
+            32
+          ],
+          [
+            13,
+            1,
+            259
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "epoch": 5,
+    "loss": 0.7424189487335142,
+    "selection_score": 0.584947831299153,
+    "seconds": 44.87838979999651,
+    "validation": {
+      "aspects": [
+        "product_quality",
+        "functionality",
+        "performance",
+        "design",
+        "aesthetics",
+        "sensory_experience",
+        "value",
+        "packaging",
+        "seller_service",
+        "accuracy_of_description"
+      ],
+      "sentiments": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "threshold": 0.30000000000000004,
+      "category_detection": {
+        "count": 177,
+        "accuracy": 0.21468926553672316,
+        "accuracy_definition": "exact_label_set_match",
+        "labels": [
+          "product_quality",
+          "functionality",
+          "performance",
+          "design",
+          "aesthetics",
+          "sensory_experience",
+          "value",
+          "packaging",
+          "seller_service",
+          "accuracy_of_description"
+        ],
+        "macro_precision": 0.6347348844506989,
+        "macro_recall": 0.7056013486355269,
+        "macro_f1": 0.6351964322143708,
+        "micro_f1": 0.7043650793650794,
+        "support": [
+          77,
+          12,
+          101,
+          35,
+          38,
+          45,
+          34,
+          40,
+          20,
+          50
+        ],
+        "per_label": {
+          "product_quality": {
+            "precision": 0.7,
+            "recall": 0.9090909090909091,
+            "f1": 0.7909604519774012,
+            "support": 77,
+            "tp": 70,
+            "fp": 30,
+            "fn": 7,
+            "tn": 70
+          },
+          "functionality": {
+            "precision": 0.125,
+            "recall": 0.3333333333333333,
+            "f1": 0.18181818181818182,
+            "support": 12,
+            "tp": 4,
+            "fp": 28,
+            "fn": 8,
+            "tn": 137
+          },
+          "performance": {
+            "precision": 0.9479166666666666,
+            "recall": 0.900990099009901,
+            "f1": 0.9238578680203046,
+            "support": 101,
+            "tp": 91,
+            "fp": 5,
+            "fn": 10,
+            "tn": 71
+          },
+          "design": {
+            "precision": 0.40625,
+            "recall": 0.7428571428571429,
+            "f1": 0.5252525252525253,
+            "support": 35,
+            "tp": 26,
+            "fp": 38,
+            "fn": 9,
+            "tn": 104
+          },
+          "aesthetics": {
+            "precision": 0.40298507462686567,
+            "recall": 0.7105263157894737,
+            "f1": 0.5142857142857142,
+            "support": 38,
+            "tp": 27,
+            "fp": 40,
+            "fn": 11,
+            "tn": 99
+          },
+          "sensory_experience": {
+            "precision": 0.7924528301886793,
+            "recall": 0.9333333333333333,
+            "f1": 0.8571428571428571,
+            "support": 45,
+            "tp": 42,
+            "fp": 11,
+            "fn": 3,
+            "tn": 121
+          },
+          "value": {
+            "precision": 0.7741935483870968,
+            "recall": 0.7058823529411765,
+            "f1": 0.7384615384615385,
+            "support": 34,
+            "tp": 24,
+            "fp": 7,
+            "fn": 10,
+            "tn": 136
+          },
+          "packaging": {
+            "precision": 0.6333333333333333,
+            "recall": 0.95,
+            "f1": 0.76,
+            "support": 40,
+            "tp": 38,
+            "fp": 22,
+            "fn": 2,
+            "tn": 115
+          },
+          "seller_service": {
+            "precision": 1.0,
+            "recall": 0.35,
+            "f1": 0.5185185185185185,
+            "support": 20,
+            "tp": 7,
+            "fp": 0,
+            "fn": 13,
+            "tn": 157
+          },
+          "accuracy_of_description": {
+            "precision": 0.5652173913043478,
+            "recall": 0.52,
+            "f1": 0.5416666666666666,
+            "support": 50,
+            "tp": 26,
+            "fp": 20,
+            "fn": 24,
+            "tn": 107
+          }
+        },
+        "multilabel_confusion_matrices": [
+          [
+            [
+              70,
+              30
+            ],
+            [
+              7,
+              70
+            ]
+          ],
+          [
+            [
+              137,
+              28
+            ],
+            [
+              8,
+              4
+            ]
+          ],
+          [
+            [
+              71,
+              5
+            ],
+            [
+              10,
+              91
+            ]
+          ],
+          [
+            [
+              104,
+              38
+            ],
+            [
+              9,
+              26
+            ]
+          ],
+          [
+            [
+              99,
+              40
+            ],
+            [
+              11,
+              27
+            ]
+          ],
+          [
+            [
+              121,
+              11
+            ],
+            [
+              3,
+              42
+            ]
+          ],
+          [
+            [
+              136,
+              7
+            ],
+            [
+              10,
+              24
+            ]
+          ],
+          [
+            [
+              115,
+              22
+            ],
+            [
+              2,
+              38
+            ]
+          ],
+          [
+            [
+              157,
+              0
+            ],
+            [
+              13,
+              7
+            ]
+          ],
+          [
+            [
+              107,
+              20
+            ],
+            [
+              24,
+              26
+            ]
+          ]
+        ],
+        "per_category": {
+          "product_quality": {
+            "precision": 0.7,
+            "recall": 0.9090909090909091,
+            "f1": 0.7909604519774012,
+            "support": 77,
+            "tp": 70,
+            "fp": 30,
+            "fn": 7,
+            "tn": 70
+          },
+          "functionality": {
+            "precision": 0.125,
+            "recall": 0.3333333333333333,
+            "f1": 0.18181818181818182,
+            "support": 12,
+            "tp": 4,
+            "fp": 28,
+            "fn": 8,
+            "tn": 137
+          },
+          "performance": {
+            "precision": 0.9479166666666666,
+            "recall": 0.900990099009901,
+            "f1": 0.9238578680203046,
+            "support": 101,
+            "tp": 91,
+            "fp": 5,
+            "fn": 10,
+            "tn": 71
+          },
+          "design": {
+            "precision": 0.40625,
+            "recall": 0.7428571428571429,
+            "f1": 0.5252525252525253,
+            "support": 35,
+            "tp": 26,
+            "fp": 38,
+            "fn": 9,
+            "tn": 104
+          },
+          "aesthetics": {
+            "precision": 0.40298507462686567,
+            "recall": 0.7105263157894737,
+            "f1": 0.5142857142857142,
+            "support": 38,
+            "tp": 27,
+            "fp": 40,
+            "fn": 11,
+            "tn": 99
+          },
+          "sensory_experience": {
+            "precision": 0.7924528301886793,
+            "recall": 0.9333333333333333,
+            "f1": 0.8571428571428571,
+            "support": 45,
+            "tp": 42,
+            "fp": 11,
+            "fn": 3,
+            "tn": 121
+          },
+          "value": {
+            "precision": 0.7741935483870968,
+            "recall": 0.7058823529411765,
+            "f1": 0.7384615384615385,
+            "support": 34,
+            "tp": 24,
+            "fp": 7,
+            "fn": 10,
+            "tn": 136
+          },
+          "packaging": {
+            "precision": 0.6333333333333333,
+            "recall": 0.95,
+            "f1": 0.76,
+            "support": 40,
+            "tp": 38,
+            "fp": 22,
+            "fn": 2,
+            "tn": 115
+          },
+          "seller_service": {
+            "precision": 1.0,
+            "recall": 0.35,
+            "f1": 0.5185185185185185,
+            "support": 20,
+            "tp": 7,
+            "fp": 0,
+            "fn": 13,
+            "tn": 157
+          },
+          "accuracy_of_description": {
+            "precision": 0.5652173913043478,
+            "recall": 0.52,
+            "f1": 0.5416666666666666,
+            "support": 50,
+            "tp": 26,
+            "fp": 20,
+            "fn": 24,
+            "tn": 107
+          }
+        }
+      },
+      "gold_category_sentiment": {
+        "count": 452,
+        "accuracy": 0.7765486725663717,
+        "macro_precision": 0.5131946362269478,
+        "macro_recall": 0.5583774250440917,
+        "macro_f1": 0.5346992303839352,
+        "support": [
+          135,
+          44,
+          273
+        ],
+        "confusion_matrix": [
+          [
+            104,
+            2,
+            29
+          ],
+          [
+            14,
+            0,
+            30
+          ],
+          [
+            24,
+            2,
+            247
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "epoch": 6,
+    "loss": 0.6614854859152671,
+    "selection_score": 0.6116304056305104,
+    "seconds": 45.54516160002095,
+    "validation": {
+      "aspects": [
+        "product_quality",
+        "functionality",
+        "performance",
+        "design",
+        "aesthetics",
+        "sensory_experience",
+        "value",
+        "packaging",
+        "seller_service",
+        "accuracy_of_description"
+      ],
+      "sentiments": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "threshold": 0.35,
+      "category_detection": {
+        "count": 177,
+        "accuracy": 0.22598870056497175,
+        "accuracy_definition": "exact_label_set_match",
+        "labels": [
+          "product_quality",
+          "functionality",
+          "performance",
+          "design",
+          "aesthetics",
+          "sensory_experience",
+          "value",
+          "packaging",
+          "seller_service",
+          "accuracy_of_description"
+        ],
+        "macro_precision": 0.6305387000692352,
+        "macro_recall": 0.7131863074188887,
+        "macro_f1": 0.6531898068393283,
+        "micro_f1": 0.7219413549039434,
+        "support": [
+          77,
+          12,
+          101,
+          35,
+          38,
+          45,
+          34,
+          40,
+          20,
+          50
+        ],
+        "per_label": {
+          "product_quality": {
+            "precision": 0.6764705882352942,
+            "recall": 0.8961038961038961,
+            "f1": 0.770949720670391,
+            "support": 77,
+            "tp": 69,
+            "fp": 33,
+            "fn": 8,
+            "tn": 67
+          },
+          "functionality": {
+            "precision": 0.1111111111111111,
+            "recall": 0.3333333333333333,
+            "f1": 0.16666666666666666,
+            "support": 12,
+            "tp": 4,
+            "fp": 32,
+            "fn": 8,
+            "tn": 133
+          },
+          "performance": {
+            "precision": 0.9405940594059405,
+            "recall": 0.9405940594059405,
+            "f1": 0.9405940594059405,
+            "support": 101,
+            "tp": 95,
+            "fp": 6,
+            "fn": 6,
+            "tn": 70
+          },
+          "design": {
+            "precision": 0.4666666666666667,
+            "recall": 0.8,
+            "f1": 0.5894736842105263,
+            "support": 35,
+            "tp": 28,
+            "fp": 32,
+            "fn": 7,
+            "tn": 110
+          },
+          "aesthetics": {
+            "precision": 0.5609756097560976,
+            "recall": 0.6052631578947368,
+            "f1": 0.5822784810126582,
+            "support": 38,
+            "tp": 23,
+            "fp": 18,
+            "fn": 15,
+            "tn": 121
+          },
+          "sensory_experience": {
+            "precision": 0.7241379310344828,
+            "recall": 0.9333333333333333,
+            "f1": 0.8155339805825242,
+            "support": 45,
+            "tp": 42,
+            "fp": 16,
+            "fn": 3,
+            "tn": 116
+          },
+          "value": {
+            "precision": 0.8,
+            "recall": 0.5882352941176471,
+            "f1": 0.6779661016949152,
+            "support": 34,
+            "tp": 20,
+            "fp": 5,
+            "fn": 14,
+            "tn": 138
+          },
+          "packaging": {
+            "precision": 0.6379310344827587,
+            "recall": 0.925,
+            "f1": 0.7551020408163265,
+            "support": 40,
+            "tp": 37,
+            "fp": 21,
+            "fn": 3,
+            "tn": 116
+          },
+          "seller_service": {
+            "precision": 0.6875,
+            "recall": 0.55,
+            "f1": 0.6111111111111112,
+            "support": 20,
+            "tp": 11,
+            "fp": 5,
+            "fn": 9,
+            "tn": 152
+          },
+          "accuracy_of_description": {
+            "precision": 0.7,
+            "recall": 0.56,
+            "f1": 0.6222222222222222,
+            "support": 50,
+            "tp": 28,
+            "fp": 12,
+            "fn": 22,
+            "tn": 115
+          }
+        },
+        "multilabel_confusion_matrices": [
+          [
+            [
+              67,
+              33
+            ],
+            [
+              8,
+              69
+            ]
+          ],
+          [
+            [
+              133,
+              32
+            ],
+            [
+              8,
+              4
+            ]
+          ],
+          [
+            [
+              70,
+              6
+            ],
+            [
+              6,
+              95
+            ]
+          ],
+          [
+            [
+              110,
+              32
+            ],
+            [
+              7,
+              28
+            ]
+          ],
+          [
+            [
+              121,
+              18
+            ],
+            [
+              15,
+              23
+            ]
+          ],
+          [
+            [
+              116,
+              16
+            ],
+            [
+              3,
+              42
+            ]
+          ],
+          [
+            [
+              138,
+              5
+            ],
+            [
+              14,
+              20
+            ]
+          ],
+          [
+            [
+              116,
+              21
+            ],
+            [
+              3,
+              37
+            ]
+          ],
+          [
+            [
+              152,
+              5
+            ],
+            [
+              9,
+              11
+            ]
+          ],
+          [
+            [
+              115,
+              12
+            ],
+            [
+              22,
+              28
+            ]
+          ]
+        ],
+        "per_category": {
+          "product_quality": {
+            "precision": 0.6764705882352942,
+            "recall": 0.8961038961038961,
+            "f1": 0.770949720670391,
+            "support": 77,
+            "tp": 69,
+            "fp": 33,
+            "fn": 8,
+            "tn": 67
+          },
+          "functionality": {
+            "precision": 0.1111111111111111,
+            "recall": 0.3333333333333333,
+            "f1": 0.16666666666666666,
+            "support": 12,
+            "tp": 4,
+            "fp": 32,
+            "fn": 8,
+            "tn": 133
+          },
+          "performance": {
+            "precision": 0.9405940594059405,
+            "recall": 0.9405940594059405,
+            "f1": 0.9405940594059405,
+            "support": 101,
+            "tp": 95,
+            "fp": 6,
+            "fn": 6,
+            "tn": 70
+          },
+          "design": {
+            "precision": 0.4666666666666667,
+            "recall": 0.8,
+            "f1": 0.5894736842105263,
+            "support": 35,
+            "tp": 28,
+            "fp": 32,
+            "fn": 7,
+            "tn": 110
+          },
+          "aesthetics": {
+            "precision": 0.5609756097560976,
+            "recall": 0.6052631578947368,
+            "f1": 0.5822784810126582,
+            "support": 38,
+            "tp": 23,
+            "fp": 18,
+            "fn": 15,
+            "tn": 121
+          },
+          "sensory_experience": {
+            "precision": 0.7241379310344828,
+            "recall": 0.9333333333333333,
+            "f1": 0.8155339805825242,
+            "support": 45,
+            "tp": 42,
+            "fp": 16,
+            "fn": 3,
+            "tn": 116
+          },
+          "value": {
+            "precision": 0.8,
+            "recall": 0.5882352941176471,
+            "f1": 0.6779661016949152,
+            "support": 34,
+            "tp": 20,
+            "fp": 5,
+            "fn": 14,
+            "tn": 138
+          },
+          "packaging": {
+            "precision": 0.6379310344827587,
+            "recall": 0.925,
+            "f1": 0.7551020408163265,
+            "support": 40,
+            "tp": 37,
+            "fp": 21,
+            "fn": 3,
+            "tn": 116
+          },
+          "seller_service": {
+            "precision": 0.6875,
+            "recall": 0.55,
+            "f1": 0.6111111111111112,
+            "support": 20,
+            "tp": 11,
+            "fp": 5,
+            "fn": 9,
+            "tn": 152
+          },
+          "accuracy_of_description": {
+            "precision": 0.7,
+            "recall": 0.56,
+            "f1": 0.6222222222222222,
+            "support": 50,
+            "tp": 28,
+            "fp": 12,
+            "fn": 22,
+            "tn": 115
+          }
+        }
+      },
+      "gold_category_sentiment": {
+        "count": 452,
+        "accuracy": 0.7610619469026548,
+        "macro_precision": 0.5703031883783057,
+        "macro_recall": 0.5715050381717048,
+        "macro_f1": 0.5700710044216927,
+        "support": [
+          135,
+          44,
+          273
+        ],
+        "confusion_matrix": [
+          [
+            101,
+            14,
+            20
+          ],
+          [
+            15,
+            4,
+            25
+          ],
+          [
+            19,
+            15,
+            239
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "epoch": 7,
+    "loss": 0.6029763559960539,
+    "selection_score": 0.6095680696957229,
+    "seconds": 45.0795079000236,
+    "validation": {
+      "aspects": [
+        "product_quality",
+        "functionality",
+        "performance",
+        "design",
+        "aesthetics",
+        "sensory_experience",
+        "value",
+        "packaging",
+        "seller_service",
+        "accuracy_of_description"
+      ],
+      "sentiments": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "threshold": 0.45000000000000007,
+      "category_detection": {
+        "count": 177,
+        "accuracy": 0.24293785310734464,
+        "accuracy_definition": "exact_label_set_match",
+        "labels": [
+          "product_quality",
+          "functionality",
+          "performance",
+          "design",
+          "aesthetics",
+          "sensory_experience",
+          "value",
+          "packaging",
+          "seller_service",
+          "accuracy_of_description"
+        ],
+        "macro_precision": 0.6693539922932755,
+        "macro_recall": 0.6872727479957196,
+        "macro_f1": 0.6587107109104618,
+        "micro_f1": 0.737406216505895,
+        "support": [
+          77,
+          12,
+          101,
+          35,
+          38,
+          45,
+          34,
+          40,
+          20,
+          50
+        ],
+        "per_label": {
+          "product_quality": {
+            "precision": 0.7701149425287356,
+            "recall": 0.8701298701298701,
+            "f1": 0.8170731707317073,
+            "support": 77,
+            "tp": 67,
+            "fp": 20,
+            "fn": 10,
+            "tn": 80
+          },
+          "functionality": {
+            "precision": 0.13333333333333333,
+            "recall": 0.3333333333333333,
+            "f1": 0.19047619047619047,
+            "support": 12,
+            "tp": 4,
+            "fp": 26,
+            "fn": 8,
+            "tn": 139
+          },
+          "performance": {
+            "precision": 0.9411764705882353,
+            "recall": 0.9504950495049505,
+            "f1": 0.9458128078817734,
+            "support": 101,
+            "tp": 96,
+            "fp": 6,
+            "fn": 5,
+            "tn": 70
+          },
+          "design": {
+            "precision": 0.6285714285714286,
+            "recall": 0.6285714285714286,
+            "f1": 0.6285714285714286,
+            "support": 35,
+            "tp": 22,
+            "fp": 13,
+            "fn": 13,
+            "tn": 129
+          },
+          "aesthetics": {
+            "precision": 0.5476190476190477,
+            "recall": 0.6052631578947368,
+            "f1": 0.575,
+            "support": 38,
+            "tp": 23,
+            "fp": 19,
+            "fn": 15,
+            "tn": 120
+          },
+          "sensory_experience": {
+            "precision": 0.7735849056603774,
+            "recall": 0.9111111111111111,
+            "f1": 0.8367346938775511,
+            "support": 45,
+            "tp": 41,
+            "fp": 12,
+            "fn": 4,
+            "tn": 120
+          },
+          "value": {
+            "precision": 0.9047619047619048,
+            "recall": 0.5588235294117647,
+            "f1": 0.6909090909090909,
+            "support": 34,
+            "tp": 19,
+            "fp": 2,
+            "fn": 15,
+            "tn": 141
+          },
+          "packaging": {
+            "precision": 0.6065573770491803,
+            "recall": 0.925,
+            "f1": 0.7326732673267327,
+            "support": 40,
+            "tp": 37,
+            "fp": 24,
+            "fn": 3,
+            "tn": 113
+          },
+          "seller_service": {
+            "precision": 0.5416666666666666,
+            "recall": 0.65,
+            "f1": 0.5909090909090909,
+            "support": 20,
+            "tp": 13,
+            "fp": 11,
+            "fn": 7,
+            "tn": 146
+          },
+          "accuracy_of_description": {
+            "precision": 0.8461538461538461,
+            "recall": 0.44,
+            "f1": 0.5789473684210527,
+            "support": 50,
+            "tp": 22,
+            "fp": 4,
+            "fn": 28,
+            "tn": 123
+          }
+        },
+        "multilabel_confusion_matrices": [
+          [
+            [
+              80,
+              20
+            ],
+            [
+              10,
+              67
+            ]
+          ],
+          [
+            [
+              139,
+              26
+            ],
+            [
+              8,
+              4
+            ]
+          ],
+          [
+            [
+              70,
+              6
+            ],
+            [
+              5,
+              96
+            ]
+          ],
+          [
+            [
+              129,
+              13
+            ],
+            [
+              13,
+              22
+            ]
+          ],
+          [
+            [
+              120,
+              19
+            ],
+            [
+              15,
+              23
+            ]
+          ],
+          [
+            [
+              120,
+              12
+            ],
+            [
+              4,
+              41
+            ]
+          ],
+          [
+            [
+              141,
+              2
+            ],
+            [
+              15,
+              19
+            ]
+          ],
+          [
+            [
+              113,
+              24
+            ],
+            [
+              3,
+              37
+            ]
+          ],
+          [
+            [
+              146,
+              11
+            ],
+            [
+              7,
+              13
+            ]
+          ],
+          [
+            [
+              123,
+              4
+            ],
+            [
+              28,
+              22
+            ]
+          ]
+        ],
+        "per_category": {
+          "product_quality": {
+            "precision": 0.7701149425287356,
+            "recall": 0.8701298701298701,
+            "f1": 0.8170731707317073,
+            "support": 77,
+            "tp": 67,
+            "fp": 20,
+            "fn": 10,
+            "tn": 80
+          },
+          "functionality": {
+            "precision": 0.13333333333333333,
+            "recall": 0.3333333333333333,
+            "f1": 0.19047619047619047,
+            "support": 12,
+            "tp": 4,
+            "fp": 26,
+            "fn": 8,
+            "tn": 139
+          },
+          "performance": {
+            "precision": 0.9411764705882353,
+            "recall": 0.9504950495049505,
+            "f1": 0.9458128078817734,
+            "support": 101,
+            "tp": 96,
+            "fp": 6,
+            "fn": 5,
+            "tn": 70
+          },
+          "design": {
+            "precision": 0.6285714285714286,
+            "recall": 0.6285714285714286,
+            "f1": 0.6285714285714286,
+            "support": 35,
+            "tp": 22,
+            "fp": 13,
+            "fn": 13,
+            "tn": 129
+          },
+          "aesthetics": {
+            "precision": 0.5476190476190477,
+            "recall": 0.6052631578947368,
+            "f1": 0.575,
+            "support": 38,
+            "tp": 23,
+            "fp": 19,
+            "fn": 15,
+            "tn": 120
+          },
+          "sensory_experience": {
+            "precision": 0.7735849056603774,
+            "recall": 0.9111111111111111,
+            "f1": 0.8367346938775511,
+            "support": 45,
+            "tp": 41,
+            "fp": 12,
+            "fn": 4,
+            "tn": 120
+          },
+          "value": {
+            "precision": 0.9047619047619048,
+            "recall": 0.5588235294117647,
+            "f1": 0.6909090909090909,
+            "support": 34,
+            "tp": 19,
+            "fp": 2,
+            "fn": 15,
+            "tn": 141
+          },
+          "packaging": {
+            "precision": 0.6065573770491803,
+            "recall": 0.925,
+            "f1": 0.7326732673267327,
+            "support": 40,
+            "tp": 37,
+            "fp": 24,
+            "fn": 3,
+            "tn": 113
+          },
+          "seller_service": {
+            "precision": 0.5416666666666666,
+            "recall": 0.65,
+            "f1": 0.5909090909090909,
+            "support": 20,
+            "tp": 13,
+            "fp": 11,
+            "fn": 7,
+            "tn": 146
+          },
+          "accuracy_of_description": {
+            "precision": 0.8461538461538461,
+            "recall": 0.44,
+            "f1": 0.5789473684210527,
+            "support": 50,
+            "tp": 22,
+            "fp": 4,
+            "fn": 28,
+            "tn": 123
+          }
+        }
+      },
+      "gold_category_sentiment": {
+        "count": 452,
+        "accuracy": 0.7743362831858407,
+        "macro_precision": 0.5599033816425121,
+        "macro_recall": 0.5686178019511353,
+        "macro_f1": 0.560425428480984,
+        "support": [
+          135,
+          44,
+          273
+        ],
+        "confusion_matrix": [
+          [
+            103,
+            9,
+            23
+          ],
+          [
+            16,
+            2,
+            26
+          ],
+          [
+            19,
+            9,
+            245
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "epoch": 8,
+    "loss": 0.5584354288368524,
+    "selection_score": 0.621083179334902,
+    "seconds": 46.156146000023,
+    "validation": {
+      "aspects": [
+        "product_quality",
+        "functionality",
+        "performance",
+        "design",
+        "aesthetics",
+        "sensory_experience",
+        "value",
+        "packaging",
+        "seller_service",
+        "accuracy_of_description"
+      ],
+      "sentiments": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "threshold": 0.4,
+      "category_detection": {
+        "count": 177,
+        "accuracy": 0.2711864406779661,
+        "accuracy_definition": "exact_label_set_match",
+        "labels": [
+          "product_quality",
+          "functionality",
+          "performance",
+          "design",
+          "aesthetics",
+          "sensory_experience",
+          "value",
+          "packaging",
+          "seller_service",
+          "accuracy_of_description"
+        ],
+        "macro_precision": 0.6734707950353053,
+        "macro_recall": 0.7006927999080315,
+        "macro_f1": 0.6762496310933866,
+        "micro_f1": 0.746268656716418,
+        "support": [
+          77,
+          12,
+          101,
+          35,
+          38,
+          45,
+          34,
+          40,
+          20,
+          50
+        ],
+        "per_label": {
+          "product_quality": {
+            "precision": 0.7848101265822784,
+            "recall": 0.8051948051948052,
+            "f1": 0.7948717948717948,
+            "support": 77,
+            "tp": 62,
+            "fp": 17,
+            "fn": 15,
+            "tn": 83
+          },
+          "functionality": {
+            "precision": 0.11428571428571428,
+            "recall": 0.3333333333333333,
+            "f1": 0.1702127659574468,
+            "support": 12,
+            "tp": 4,
+            "fp": 31,
+            "fn": 8,
+            "tn": 134
+          },
+          "performance": {
+            "precision": 0.9411764705882353,
+            "recall": 0.9504950495049505,
+            "f1": 0.9458128078817734,
+            "support": 101,
+            "tp": 96,
+            "fp": 6,
+            "fn": 5,
+            "tn": 70
+          },
+          "design": {
+            "precision": 0.5897435897435898,
+            "recall": 0.6571428571428571,
+            "f1": 0.6216216216216216,
+            "support": 35,
+            "tp": 23,
+            "fp": 16,
+            "fn": 12,
+            "tn": 126
+          },
+          "aesthetics": {
+            "precision": 0.5454545454545454,
+            "recall": 0.631578947368421,
+            "f1": 0.5853658536585366,
+            "support": 38,
+            "tp": 24,
+            "fp": 20,
+            "fn": 14,
+            "tn": 119
+          },
+          "sensory_experience": {
+            "precision": 0.7692307692307693,
+            "recall": 0.8888888888888888,
+            "f1": 0.8247422680412371,
+            "support": 45,
+            "tp": 40,
+            "fp": 12,
+            "fn": 5,
+            "tn": 120
+          },
+          "value": {
+            "precision": 0.8620689655172413,
+            "recall": 0.7352941176470589,
+            "f1": 0.7936507936507936,
+            "support": 34,
+            "tp": 25,
+            "fp": 4,
+            "fn": 9,
+            "tn": 139
+          },
+          "packaging": {
+            "precision": 0.6981132075471698,
+            "recall": 0.925,
+            "f1": 0.7956989247311828,
+            "support": 40,
+            "tp": 37,
+            "fp": 16,
+            "fn": 3,
+            "tn": 121
+          },
+          "seller_service": {
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1": 0.5714285714285714,
+            "support": 20,
+            "tp": 10,
+            "fp": 5,
+            "fn": 10,
+            "tn": 152
+          },
+          "accuracy_of_description": {
+            "precision": 0.7631578947368421,
+            "recall": 0.58,
+            "f1": 0.6590909090909091,
+            "support": 50,
+            "tp": 29,
+            "fp": 9,
+            "fn": 21,
+            "tn": 118
+          }
+        },
+        "multilabel_confusion_matrices": [
+          [
+            [
+              83,
+              17
+            ],
+            [
+              15,
+              62
+            ]
+          ],
+          [
+            [
+              134,
+              31
+            ],
+            [
+              8,
+              4
+            ]
+          ],
+          [
+            [
+              70,
+              6
+            ],
+            [
+              5,
+              96
+            ]
+          ],
+          [
+            [
+              126,
+              16
+            ],
+            [
+              12,
+              23
+            ]
+          ],
+          [
+            [
+              119,
+              20
+            ],
+            [
+              14,
+              24
+            ]
+          ],
+          [
+            [
+              120,
+              12
+            ],
+            [
+              5,
+              40
+            ]
+          ],
+          [
+            [
+              139,
+              4
+            ],
+            [
+              9,
+              25
+            ]
+          ],
+          [
+            [
+              121,
+              16
+            ],
+            [
+              3,
+              37
+            ]
+          ],
+          [
+            [
+              152,
+              5
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          [
+            [
+              118,
+              9
+            ],
+            [
+              21,
+              29
+            ]
+          ]
+        ],
+        "per_category": {
+          "product_quality": {
+            "precision": 0.7848101265822784,
+            "recall": 0.8051948051948052,
+            "f1": 0.7948717948717948,
+            "support": 77,
+            "tp": 62,
+            "fp": 17,
+            "fn": 15,
+            "tn": 83
+          },
+          "functionality": {
+            "precision": 0.11428571428571428,
+            "recall": 0.3333333333333333,
+            "f1": 0.1702127659574468,
+            "support": 12,
+            "tp": 4,
+            "fp": 31,
+            "fn": 8,
+            "tn": 134
+          },
+          "performance": {
+            "precision": 0.9411764705882353,
+            "recall": 0.9504950495049505,
+            "f1": 0.9458128078817734,
+            "support": 101,
+            "tp": 96,
+            "fp": 6,
+            "fn": 5,
+            "tn": 70
+          },
+          "design": {
+            "precision": 0.5897435897435898,
+            "recall": 0.6571428571428571,
+            "f1": 0.6216216216216216,
+            "support": 35,
+            "tp": 23,
+            "fp": 16,
+            "fn": 12,
+            "tn": 126
+          },
+          "aesthetics": {
+            "precision": 0.5454545454545454,
+            "recall": 0.631578947368421,
+            "f1": 0.5853658536585366,
+            "support": 38,
+            "tp": 24,
+            "fp": 20,
+            "fn": 14,
+            "tn": 119
+          },
+          "sensory_experience": {
+            "precision": 0.7692307692307693,
+            "recall": 0.8888888888888888,
+            "f1": 0.8247422680412371,
+            "support": 45,
+            "tp": 40,
+            "fp": 12,
+            "fn": 5,
+            "tn": 120
+          },
+          "value": {
+            "precision": 0.8620689655172413,
+            "recall": 0.7352941176470589,
+            "f1": 0.7936507936507936,
+            "support": 34,
+            "tp": 25,
+            "fp": 4,
+            "fn": 9,
+            "tn": 139
+          },
+          "packaging": {
+            "precision": 0.6981132075471698,
+            "recall": 0.925,
+            "f1": 0.7956989247311828,
+            "support": 40,
+            "tp": 37,
+            "fp": 16,
+            "fn": 3,
+            "tn": 121
+          },
+          "seller_service": {
+            "precision": 0.6666666666666666,
+            "recall": 0.5,
+            "f1": 0.5714285714285714,
+            "support": 20,
+            "tp": 10,
+            "fp": 5,
+            "fn": 10,
+            "tn": 152
+          },
+          "accuracy_of_description": {
+            "precision": 0.7631578947368421,
+            "recall": 0.58,
+            "f1": 0.6590909090909091,
+            "support": 50,
+            "tp": 29,
+            "fp": 9,
+            "fn": 21,
+            "tn": 118
+          }
+        }
+      },
+      "gold_category_sentiment": {
+        "count": 452,
+        "accuracy": 0.745575221238938,
+        "macro_precision": 0.56965856241654,
+        "macro_recall": 0.5630721130721131,
+        "macro_f1": 0.5659167275764173,
+        "support": [
+          135,
+          44,
+          273
+        ],
+        "confusion_matrix": [
+          [
+            96,
+            18,
+            21
+          ],
+          [
+            11,
+            5,
+            28
+          ],
+          [
+            20,
+            17,
+            236
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "epoch": 9,
+    "loss": 0.5284010829855701,
+    "selection_score": 0.6098285468662306,
+    "seconds": 45.275118299992755,
+    "validation": {
+      "aspects": [
+        "product_quality",
+        "functionality",
+        "performance",
+        "design",
+        "aesthetics",
+        "sensory_experience",
+        "value",
+        "packaging",
+        "seller_service",
+        "accuracy_of_description"
+      ],
+      "sentiments": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "threshold": 0.30000000000000004,
+      "category_detection": {
+        "count": 177,
+        "accuracy": 0.24858757062146894,
+        "accuracy_definition": "exact_label_set_match",
+        "labels": [
+          "product_quality",
+          "functionality",
+          "performance",
+          "design",
+          "aesthetics",
+          "sensory_experience",
+          "value",
+          "packaging",
+          "seller_service",
+          "accuracy_of_description"
+        ],
+        "macro_precision": 0.6395426392545414,
+        "macro_recall": 0.7133718583932697,
+        "macro_f1": 0.6672424883143222,
+        "micro_f1": 0.7416666666666667,
+        "support": [
+          77,
+          12,
+          101,
+          35,
+          38,
+          45,
+          34,
+          40,
+          20,
+          50
+        ],
+        "per_label": {
+          "product_quality": {
+            "precision": 0.7916666666666666,
+            "recall": 0.7402597402597403,
+            "f1": 0.7651006711409396,
+            "support": 77,
+            "tp": 57,
+            "fp": 15,
+            "fn": 20,
+            "tn": 85
+          },
+          "functionality": {
+            "precision": 0.16666666666666666,
+            "recall": 0.16666666666666666,
+            "f1": 0.16666666666666666,
+            "support": 12,
+            "tp": 2,
+            "fp": 10,
+            "fn": 10,
+            "tn": 155
+          },
+          "performance": {
+            "precision": 0.8738738738738738,
+            "recall": 0.9603960396039604,
+            "f1": 0.9150943396226415,
+            "support": 101,
+            "tp": 97,
+            "fp": 14,
+            "fn": 4,
+            "tn": 62
+          },
+          "design": {
+            "precision": 0.625,
+            "recall": 0.7142857142857143,
+            "f1": 0.6666666666666666,
+            "support": 35,
+            "tp": 25,
+            "fp": 15,
+            "fn": 10,
+            "tn": 127
+          },
+          "aesthetics": {
+            "precision": 0.5952380952380952,
+            "recall": 0.6578947368421053,
+            "f1": 0.625,
+            "support": 38,
+            "tp": 25,
+            "fp": 17,
+            "fn": 13,
+            "tn": 122
+          },
+          "sensory_experience": {
+            "precision": 0.7,
+            "recall": 0.9333333333333333,
+            "f1": 0.8,
+            "support": 45,
+            "tp": 42,
+            "fp": 18,
+            "fn": 3,
+            "tn": 114
+          },
+          "value": {
+            "precision": 0.96,
+            "recall": 0.7058823529411765,
+            "f1": 0.8135593220338984,
+            "support": 34,
+            "tp": 24,
+            "fp": 1,
+            "fn": 10,
+            "tn": 142
+          },
+          "packaging": {
+            "precision": 0.5967741935483871,
+            "recall": 0.925,
+            "f1": 0.7254901960784313,
+            "support": 40,
+            "tp": 37,
+            "fp": 25,
+            "fn": 3,
+            "tn": 112
+          },
+          "seller_service": {
+            "precision": 0.5,
+            "recall": 0.65,
+            "f1": 0.5652173913043478,
+            "support": 20,
+            "tp": 13,
+            "fp": 13,
+            "fn": 7,
+            "tn": 144
+          },
+          "accuracy_of_description": {
+            "precision": 0.5862068965517241,
+            "recall": 0.68,
+            "f1": 0.6296296296296297,
+            "support": 50,
+            "tp": 34,
+            "fp": 24,
+            "fn": 16,
+            "tn": 103
+          }
+        },
+        "multilabel_confusion_matrices": [
+          [
+            [
+              85,
+              15
+            ],
+            [
+              20,
+              57
+            ]
+          ],
+          [
+            [
+              155,
+              10
+            ],
+            [
+              10,
+              2
+            ]
+          ],
+          [
+            [
+              62,
+              14
+            ],
+            [
+              4,
+              97
+            ]
+          ],
+          [
+            [
+              127,
+              15
+            ],
+            [
+              10,
+              25
+            ]
+          ],
+          [
+            [
+              122,
+              17
+            ],
+            [
+              13,
+              25
+            ]
+          ],
+          [
+            [
+              114,
+              18
+            ],
+            [
+              3,
+              42
+            ]
+          ],
+          [
+            [
+              142,
+              1
+            ],
+            [
+              10,
+              24
+            ]
+          ],
+          [
+            [
+              112,
+              25
+            ],
+            [
+              3,
+              37
+            ]
+          ],
+          [
+            [
+              144,
+              13
+            ],
+            [
+              7,
+              13
+            ]
+          ],
+          [
+            [
+              103,
+              24
+            ],
+            [
+              16,
+              34
+            ]
+          ]
+        ],
+        "per_category": {
+          "product_quality": {
+            "precision": 0.7916666666666666,
+            "recall": 0.7402597402597403,
+            "f1": 0.7651006711409396,
+            "support": 77,
+            "tp": 57,
+            "fp": 15,
+            "fn": 20,
+            "tn": 85
+          },
+          "functionality": {
+            "precision": 0.16666666666666666,
+            "recall": 0.16666666666666666,
+            "f1": 0.16666666666666666,
+            "support": 12,
+            "tp": 2,
+            "fp": 10,
+            "fn": 10,
+            "tn": 155
+          },
+          "performance": {
+            "precision": 0.8738738738738738,
+            "recall": 0.9603960396039604,
+            "f1": 0.9150943396226415,
+            "support": 101,
+            "tp": 97,
+            "fp": 14,
+            "fn": 4,
+            "tn": 62
+          },
+          "design": {
+            "precision": 0.625,
+            "recall": 0.7142857142857143,
+            "f1": 0.6666666666666666,
+            "support": 35,
+            "tp": 25,
+            "fp": 15,
+            "fn": 10,
+            "tn": 127
+          },
+          "aesthetics": {
+            "precision": 0.5952380952380952,
+            "recall": 0.6578947368421053,
+            "f1": 0.625,
+            "support": 38,
+            "tp": 25,
+            "fp": 17,
+            "fn": 13,
+            "tn": 122
+          },
+          "sensory_experience": {
+            "precision": 0.7,
+            "recall": 0.9333333333333333,
+            "f1": 0.8,
+            "support": 45,
+            "tp": 42,
+            "fp": 18,
+            "fn": 3,
+            "tn": 114
+          },
+          "value": {
+            "precision": 0.96,
+            "recall": 0.7058823529411765,
+            "f1": 0.8135593220338984,
+            "support": 34,
+            "tp": 24,
+            "fp": 1,
+            "fn": 10,
+            "tn": 142
+          },
+          "packaging": {
+            "precision": 0.5967741935483871,
+            "recall": 0.925,
+            "f1": 0.7254901960784313,
+            "support": 40,
+            "tp": 37,
+            "fp": 25,
+            "fn": 3,
+            "tn": 112
+          },
+          "seller_service": {
+            "precision": 0.5,
+            "recall": 0.65,
+            "f1": 0.5652173913043478,
+            "support": 20,
+            "tp": 13,
+            "fp": 13,
+            "fn": 7,
+            "tn": 144
+          },
+          "accuracy_of_description": {
+            "precision": 0.5862068965517241,
+            "recall": 0.68,
+            "f1": 0.6296296296296297,
+            "support": 50,
+            "tp": 34,
+            "fp": 24,
+            "fn": 16,
+            "tn": 103
+          }
+        }
+      },
+      "gold_category_sentiment": {
+        "count": 452,
+        "accuracy": 0.7898230088495575,
+        "macro_precision": 0.5309780770531624,
+        "macro_recall": 0.5756885090218423,
+        "macro_f1": 0.552414605418139,
+        "support": [
+          135,
+          44,
+          273
+        ],
+        "confusion_matrix": [
+          [
+            112,
+            4,
+            19
+          ],
+          [
+            15,
+            0,
+            29
+          ],
+          [
+            21,
+            7,
+            245
+          ]
+        ]
+      }
+    }
+  },
+  {
+    "epoch": 10,
+    "loss": 0.4865770684073017,
+    "selection_score": 0.6432765064988306,
+    "seconds": 44.99415680000675,
+    "validation": {
+      "aspects": [
+        "product_quality",
+        "functionality",
+        "performance",
+        "design",
+        "aesthetics",
+        "sensory_experience",
+        "value",
+        "packaging",
+        "seller_service",
+        "accuracy_of_description"
+      ],
+      "sentiments": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "threshold": 0.4,
+      "category_detection": {
+        "count": 177,
+        "accuracy": 0.2655367231638418,
+        "accuracy_definition": "exact_label_set_match",
+        "labels": [
+          "product_quality",
+          "functionality",
+          "performance",
+          "design",
+          "aesthetics",
+          "sensory_experience",
+          "value",
+          "packaging",
+          "seller_service",
+          "accuracy_of_description"
+        ],
+        "macro_precision": 0.6428240794346632,
+        "macro_recall": 0.7047320399664911,
+        "macro_f1": 0.6651571291502916,
+        "micro_f1": 0.7434002111932418,
+        "support": [
+          77,
+          12,
+          101,
+          35,
+          38,
+          45,
+          34,
+          40,
+          20,
+          50
+        ],
+        "per_label": {
+          "product_quality": {
+            "precision": 0.7901234567901234,
+            "recall": 0.8311688311688312,
+            "f1": 0.810126582278481,
+            "support": 77,
+            "tp": 64,
+            "fp": 17,
+            "fn": 13,
+            "tn": 83
+          },
+          "functionality": {
+            "precision": 0.15789473684210525,
+            "recall": 0.25,
+            "f1": 0.1935483870967742,
+            "support": 12,
+            "tp": 3,
+            "fp": 16,
+            "fn": 9,
+            "tn": 149
+          },
+          "performance": {
+            "precision": 0.9494949494949495,
+            "recall": 0.9306930693069307,
+            "f1": 0.94,
+            "support": 101,
+            "tp": 94,
+            "fp": 5,
+            "fn": 7,
+            "tn": 71
+          },
+          "design": {
+            "precision": 0.5,
+            "recall": 0.5714285714285714,
+            "f1": 0.5333333333333333,
+            "support": 35,
+            "tp": 20,
+            "fp": 20,
+            "fn": 15,
+            "tn": 122
+          },
+          "aesthetics": {
+            "precision": 0.5454545454545454,
+            "recall": 0.631578947368421,
+            "f1": 0.5853658536585366,
+            "support": 38,
+            "tp": 24,
+            "fp": 20,
+            "fn": 14,
+            "tn": 119
+          },
+          "sensory_experience": {
+            "precision": 0.7636363636363637,
+            "recall": 0.9333333333333333,
+            "f1": 0.84,
+            "support": 45,
+            "tp": 42,
+            "fp": 13,
+            "fn": 3,
+            "tn": 119
+          },
+          "value": {
+            "precision": 0.6428571428571429,
+            "recall": 0.7941176470588235,
+            "f1": 0.7105263157894737,
+            "support": 34,
+            "tp": 27,
+            "fp": 15,
+            "fn": 7,
+            "tn": 128
+          },
+          "packaging": {
+            "precision": 0.6065573770491803,
+            "recall": 0.925,
+            "f1": 0.7326732673267327,
+            "support": 40,
+            "tp": 37,
+            "fp": 24,
+            "fn": 3,
+            "tn": 113
+          },
+          "seller_service": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6,
+            "f1": 0.631578947368421,
+            "support": 20,
+            "tp": 12,
+            "fp": 6,
+            "fn": 8,
+            "tn": 151
+          },
+          "accuracy_of_description": {
+            "precision": 0.8055555555555556,
+            "recall": 0.58,
+            "f1": 0.6744186046511628,
+            "support": 50,
+            "tp": 29,
+            "fp": 7,
+            "fn": 21,
+            "tn": 120
+          }
+        },
+        "multilabel_confusion_matrices": [
+          [
+            [
+              83,
+              17
+            ],
+            [
+              13,
+              64
+            ]
+          ],
+          [
+            [
+              149,
+              16
+            ],
+            [
+              9,
+              3
+            ]
+          ],
+          [
+            [
+              71,
+              5
+            ],
+            [
+              7,
+              94
+            ]
+          ],
+          [
+            [
+              122,
+              20
+            ],
+            [
+              15,
+              20
+            ]
+          ],
+          [
+            [
+              119,
+              20
+            ],
+            [
+              14,
+              24
+            ]
+          ],
+          [
+            [
+              119,
+              13
+            ],
+            [
+              3,
+              42
+            ]
+          ],
+          [
+            [
+              128,
+              15
+            ],
+            [
+              7,
+              27
+            ]
+          ],
+          [
+            [
+              113,
+              24
+            ],
+            [
+              3,
+              37
+            ]
+          ],
+          [
+            [
+              151,
+              6
+            ],
+            [
+              8,
+              12
+            ]
+          ],
+          [
+            [
+              120,
+              7
+            ],
+            [
+              21,
+              29
+            ]
+          ]
+        ],
+        "per_category": {
+          "product_quality": {
+            "precision": 0.7901234567901234,
+            "recall": 0.8311688311688312,
+            "f1": 0.810126582278481,
+            "support": 77,
+            "tp": 64,
+            "fp": 17,
+            "fn": 13,
+            "tn": 83
+          },
+          "functionality": {
+            "precision": 0.15789473684210525,
+            "recall": 0.25,
+            "f1": 0.1935483870967742,
+            "support": 12,
+            "tp": 3,
+            "fp": 16,
+            "fn": 9,
+            "tn": 149
+          },
+          "performance": {
+            "precision": 0.9494949494949495,
+            "recall": 0.9306930693069307,
+            "f1": 0.94,
+            "support": 101,
+            "tp": 94,
+            "fp": 5,
+            "fn": 7,
+            "tn": 71
+          },
+          "design": {
+            "precision": 0.5,
+            "recall": 0.5714285714285714,
+            "f1": 0.5333333333333333,
+            "support": 35,
+            "tp": 20,
+            "fp": 20,
+            "fn": 15,
+            "tn": 122
+          },
+          "aesthetics": {
+            "precision": 0.5454545454545454,
+            "recall": 0.631578947368421,
+            "f1": 0.5853658536585366,
+            "support": 38,
+            "tp": 24,
+            "fp": 20,
+            "fn": 14,
+            "tn": 119
+          },
+          "sensory_experience": {
+            "precision": 0.7636363636363637,
+            "recall": 0.9333333333333333,
+            "f1": 0.84,
+            "support": 45,
+            "tp": 42,
+            "fp": 13,
+            "fn": 3,
+            "tn": 119
+          },
+          "value": {
+            "precision": 0.6428571428571429,
+            "recall": 0.7941176470588235,
+            "f1": 0.7105263157894737,
+            "support": 34,
+            "tp": 27,
+            "fp": 15,
+            "fn": 7,
+            "tn": 128
+          },
+          "packaging": {
+            "precision": 0.6065573770491803,
+            "recall": 0.925,
+            "f1": 0.7326732673267327,
+            "support": 40,
+            "tp": 37,
+            "fp": 24,
+            "fn": 3,
+            "tn": 113
+          },
+          "seller_service": {
+            "precision": 0.6666666666666666,
+            "recall": 0.6,
+            "f1": 0.631578947368421,
+            "support": 20,
+            "tp": 12,
+            "fp": 6,
+            "fn": 8,
+            "tn": 151
+          },
+          "accuracy_of_description": {
+            "precision": 0.8055555555555556,
+            "recall": 0.58,
+            "f1": 0.6744186046511628,
+            "support": 50,
+            "tp": 29,
+            "fp": 7,
+            "fn": 21,
+            "tn": 120
+          }
+        }
+      },
+      "gold_category_sentiment": {
+        "count": 452,
+        "accuracy": 0.7942477876106194,
+        "macro_precision": 0.6638895505466524,
+        "macro_recall": 0.6176212676212677,
+        "macro_f1": 0.6213958838473697,
+        "support": [
+          135,
+          44,
+          273
+        ],
+        "confusion_matrix": [
+          [
+            108,
+            4,
+            23
+          ],
+          [
+            17,
+            7,
+            20
+          ],
+          [
+            23,
+            6,
+            244
+          ]
+        ]
+      }
+    }
+  }
+]
