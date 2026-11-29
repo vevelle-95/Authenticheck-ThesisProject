@@ -28,7 +28,7 @@ data:
   max_images: 5
 
 output:
-  checkpoint_dir: outputs/ten_aspect_multilabel_v2/checkpoints
+  checkpoint_dir: outputs/ten_aspect_single_polarity_v3/checkpoints
   model_cache: outputs/model_cache
   image_cache: outputs/image_cache
   clip_cache: outputs/clip_cache

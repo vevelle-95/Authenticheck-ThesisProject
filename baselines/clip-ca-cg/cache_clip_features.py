@@ -17,8 +17,10 @@ def main():
     parser.add_argument('--allow-unreviewed-augmentations', action='store_true', help='Include pending drafts for an experimental training run')
     parser.add_argument('--partition', nargs='+', choices=['train', 'validation', 'test', 'all'], default=['train', 'validation'])
     parser.add_argument('--force', action='store_true')
+    from runtime import add_research_arguments, configure_research
+    add_research_arguments(parser)
     args = parser.parse_args()
-    config = load_config(args.config)
+    config = configure_research(load_config(args.config), args)
     augmentation_path = args.augmentations or config['data'].get('augmentations')
     if 'all' in args.partition:
         if args.allow_unreviewed_augmentations:
@@ -33,6 +35,8 @@ def main():
             resolve_path(augmentation_path) if augmentation_path else None,
             allow_unreviewed=args.allow_unreviewed_augmentations,
         )
+        from model_data import original_reviews
+        frame = original_reviews(frame)
         frame = frame[frame.partition.isin(args.partition)]
         # Test extraction prepares every review for unfiltered prediction.
         frame = frame[frame.partition.eq('test') | frame.label.eq(0)]

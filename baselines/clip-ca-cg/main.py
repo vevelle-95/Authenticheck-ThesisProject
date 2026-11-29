@@ -1,4 +1,4 @@
-"""Validate the shared dataset or train the adapted ten-aspect multi-label baseline."""
+"""Validate the shared dataset or train the adapted ten-aspect single-polarity baseline."""
 
 import argparse
 import json
@@ -11,13 +11,15 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config")
     parser.add_argument("--csv")
-    parser.add_argument("--splits")
+    parser.add_argument("--splits", required=True)
     parser.add_argument("--augmentations", help="Training-only CSV; paths resolve from the baseline folder")
     parser.add_argument("--allow-unreviewed-augmentations", action="store_true", help="Experimental run: include pending drafts without marking them approved")
     parser.add_argument("--epochs", type=int)
     parser.add_argument("--validate-only", action="store_true")
+    from runtime import add_research_arguments, configure_research
+    add_research_arguments(parser)
     args = parser.parse_args()
-    config = load_config(args.config)
+    config = configure_research(load_config(args.config), args)
     augmentation_path = args.augmentations or config["data"].get("augmentations")
     assigned = load_experiment(
         resolve_path(args.csv or config["data"]["csv"]),

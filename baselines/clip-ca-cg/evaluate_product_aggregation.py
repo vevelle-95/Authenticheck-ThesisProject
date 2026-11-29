@@ -1,6 +1,7 @@
 """Compare AuthentiCheck filtering with CLIP-CA-CG ABSA on all mixed test reviews.
 
-This implements the product-level aggregation comparison for SOP 3.  Human
+This is a descriptive cross-model product aggregation comparison.
+SOP 3 uses AuthentiCheck with and without its own quality filter.  Human
 ground truth is aggregated only from ground-truth Authentic reviews.  The saved
 AuthentiCheck report contributes ABSA outputs only when its Stage 1 classifier
 predicted Authentic.  The single-stage CLIP-CA-CG baseline predicts ABSA for
@@ -30,6 +31,9 @@ def load_json(path):
 
 
 def validate_own_report(report, test, dataset_sha256):
+    from model_contract import EVALUATION_REPORT_VERSION, SENTIMENT_TARGET_POLICY
+    if report.get("report_version") != EVALUATION_REPORT_VERSION or report.get("sentiment_target_policy") != SENTIMENT_TARGET_POLICY:
+        raise ValueError("Use a current single-polarity AuthentiCheck report")
     if report.get("partition") != "test":
         raise ValueError("AuthentiCheck report must be a held-out test report")
     if report.get("dataset_sha256") != dataset_sha256:
@@ -166,14 +170,13 @@ def main():
     )
     raw = collect_predictions(predictor.model, loader, predictor.device)
     threshold = predictor.checkpoint["threshold"]
-    sentiment_threshold = predictor.checkpoint["sentiment_threshold"]
     baseline = []
     for index, row in enumerate(test.to_dict("records")):
         baseline.append({
             "id": row["review_id"], "product_id": row["product_id"], "label": "absa_only",
             "aspectSentiment": format_aspects(
                 row["review_text"], raw["aspect_probabilities"][index], raw["sentiment_probabilities"][index],
-                threshold, sentiment_threshold,
+                threshold,
             ),
         })
     gold = [{

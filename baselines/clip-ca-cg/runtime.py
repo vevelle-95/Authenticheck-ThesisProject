@@ -37,13 +37,13 @@ def select_device(config):
 def load_checkpoint(path, device='cpu'):
     checkpoint = torch.load(path, map_location=device, weights_only=True)
     if not isinstance(checkpoint, dict) or checkpoint.get('model_version') != MODEL_VERSION:
-        raise ValueError('Old checkpoints are incompatible; retrain the ten-aspect multi-label adaptation')
+        raise ValueError('Old checkpoints are incompatible; retrain the ten-aspect single-polarity adaptation')
     if tuple(checkpoint.get('aspects', [])) != ASPECTS or tuple(checkpoint.get('sentiments', [])) != SENTIMENTS:
         raise ValueError('Checkpoint taxonomy or sentiment order mismatch')
     if checkpoint.get('sentiment_target_policy') != SENTIMENT_TARGET_POLICY:
-        raise ValueError('Checkpoint sentiment policy mismatch; retrain with multi-label targets')
-    if not 0 < checkpoint.get('threshold', 0) < 1 or not 0 < checkpoint.get('sentiment_threshold', 0) < 1:
-        raise ValueError('Checkpoint must contain validation-selected aspect and sentiment thresholds')
+        raise ValueError('Checkpoint sentiment policy mismatch; retrain with single-polarity targets')
+    if not 0 < checkpoint.get('threshold', 0) < 1:
+        raise ValueError('Checkpoint must contain validation-selected aspect threshold')
     return checkpoint
 
 
@@ -53,3 +53,21 @@ def write_json(path, payload, overwrite=True):
         raise FileExistsError(f'Report already exists: {path}; select a new output filename')
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding='utf-8')
+
+
+def add_research_arguments(parser):
+    parser.add_argument("--media-manifest", help="Shared frozen buyer-photo manifest")
+    parser.add_argument("--clip-revision", help="Immutable 40-character CLIP encoder revision")
+
+
+def configure_research(config, args):
+    import re
+
+    manifest = args.media_manifest or config["data"].get("media_manifest")
+    revision = args.clip_revision or config["model"].get("clip_revision", "main")
+    if manifest and re.fullmatch(r"[0-9a-f]{40}", revision) is None:
+        raise ValueError("Frozen media requires an immutable 40-character CLIP revision")
+    if manifest:
+        config["data"]["media_manifest"] = str(resolve_path(manifest))
+    config["model"]["clip_revision"] = revision
+    return config
