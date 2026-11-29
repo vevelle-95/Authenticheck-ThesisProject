@@ -1,5 +1,6 @@
 """Configuration and checkpoint contracts for the adapted baseline."""
 
+import hashlib
 import json
 from pathlib import Path
 
@@ -9,6 +10,22 @@ import yaml
 from datasets.authenticheck_data import ASPECTS, MODEL_VERSION, SENTIMENTS, SENTIMENT_TARGET_POLICY
 
 BASE_DIR = Path(__file__).resolve().parent
+
+
+def file_hash(path):
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def component_identity(path):
+    path = Path(path)
+    files = [path] if path.is_file() else sorted(
+        file for file in path.rglob("*") if file.is_file()
+        and not any(part.startswith(("checkpoint-", ".")) for part in file.relative_to(path).parts)
+    )
+    if not files:
+        raise ValueError(f"No model artifacts found under {path}")
+    return {str(file.relative_to(path) if path.is_dir() else file.name): file_hash(file) for file in files}
 
 
 def load_config(path=None):

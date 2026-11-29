@@ -4,7 +4,7 @@ import argparse
 
 from datasets.authenticheck_data import fingerprint, load_experiment
 from inference import predict_frame
-from runtime import load_checkpoint, load_config, resolve_path, write_json, default_checkpoint
+from runtime import load_checkpoint, load_config, resolve_path, write_json, default_checkpoint, component_identity, file_hash
 from training.eval import compute_metrics, evaluation_report
 
 
@@ -53,7 +53,6 @@ def main():
         raise ValueError("Baseline frozen media differs from training")
     test = assigned[assigned.partition.eq("test") & assigned.label.eq(0)]
     predictions, raw, _ = predict_frame(test, checkpoint_path)
-    from stage2.evaluate_models import component_identity, file_hash
     report = {
         "report_version": EVALUATION_REPORT_VERSION,
         "model_identity": component_identity(checkpoint_path),
