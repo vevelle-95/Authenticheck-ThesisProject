@@ -11,11 +11,11 @@ import pandas as pd
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.append(str(PROJECT_ROOT))
-from model_contract import ASPECTS, POLARITIES, SENTIMENT_TARGET_POLICY, sentiment_indices
+from model_contract import ASPECTS, POLARITIES, SENTIMENT_TARGET_POLICY, normalize_polarity, sentiment_index
 
 ALL_ASPECTS = set(ASPECTS)
 SENTIMENTS = tuple(value.lower() for value in POLARITIES)
-MODEL_VERSION = 'adapted-clip-ca-cg-ten-aspect-multilabel-v2'
+MODEL_VERSION = 'adapted-clip-ca-cg-ten-aspect-single-polarity-v3'
 SPLIT_VERSION = 'product-70-15-15-oof5-v1'
 
 
@@ -49,7 +49,7 @@ def parse_annotations(raw):
             raise ValueError('Annotation text must be nonempty; paraphrases are accepted')
         if category in ASPECTS:
             grouped.setdefault(category, set()).add(SENTIMENTS.index(sentiment))
-    return grouped
+    return {category: {normalize_polarity(values)} for category, values in grouped.items()}
 
 
 def load_reviews(path, require_annotations=False):
@@ -65,7 +65,7 @@ def load_reviews(path, require_annotations=False):
     for name in ('review_id', 'review_text', 'product_id'):
         if name in frame:
             frame[name] = frame[name].astype(str).str.strip()
-            if frame[name].eq('').any():
+            if name != 'review_text' and frame[name].eq('').any():
                 raise ValueError(f'{name} cannot be blank')
     if frame.review_id.duplicated().any():
         raise ValueError('review_id must be unique')
@@ -77,10 +77,14 @@ def load_reviews(path, require_annotations=False):
         frame['label'] = frame.ground_truth.str.strip().str.lower().map(quality)
         if frame.label.isna().any():
             raise ValueError('Unknown ground_truth review-quality label')
+        if (frame.review_text.eq('') & frame.label.ne(2)).any():
+            raise ValueError('Blank reviews must have LIV/vague ground_truth')
         if 'text_label' in frame:
             frame['text_target'] = frame.text_label.str.strip().str.lower().map(quality)
             if frame.text_target.isna().any():
                 raise ValueError('Unknown text_label review-quality label')
+            if (frame.review_text.eq('') & frame.text_target.ne(2)).any():
+                raise ValueError('Blank reviews must have LIV/vague text_label')
         frame['annotations'] = [parse_annotations(row.aspect_annotations) if row.label == 0 else {}
                                 for row in frame.itertuples()]
     return frame.reset_index(drop=True)
@@ -106,7 +110,8 @@ def read_splits(frame, path):
         raise ValueError('Invalid split coverage')
     if joined.groupby('product_id').partition.nunique().max() != 1:
         raise ValueError('Product leakage between partitions')
-    text_keys = joined.review_text.map(lambda text: ' '.join(text.split()).casefold())
+    from model_data import _review_text_keys
+    text_keys = _review_text_keys(joined)
     if joined.groupby(text_keys).partition.nunique().max() != 1:
         raise ValueError('Duplicate review text leakage between partitions; regenerate splits in AuthentiCheck')
     training = joined[joined.partition.eq('train')]
@@ -121,13 +126,12 @@ def read_splits(frame, path):
 
 def build_targets(annotations):
     aspects = np.zeros(len(ASPECTS), dtype=np.float32)
-    sentiments = np.zeros((len(ASPECTS), len(SENTIMENTS)), dtype=np.float32)
+    sentiments = np.full(len(ASPECTS), -100, dtype=np.int64)
     for index, category in enumerate(ASPECTS):
         polarities = annotations.get(category, set())
         if polarities:
             aspects[index] = 1
-            for polarity in polarities:
-                sentiments[index, polarity] = 1
+            sentiments[index] = normalize_polarity(polarities)
     return aspects, sentiments
 
 

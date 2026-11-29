@@ -31,7 +31,9 @@ def main(assigned, config, base_dir=None, *, tokenizer=None, model=None):
     random.seed(seed)
     np.random.seed(seed)
     torch.manual_seed(seed)
-    train = assigned[assigned.partition.eq("train") & assigned.label.eq(0)]
+    from model_data import original_reviews, split_assignment_fingerprint
+    originals = original_reviews(assigned)
+    train = originals[originals.partition.eq("train") & originals.label.eq(0)]
     validation = assigned[assigned.partition.eq("validation") & assigned.label.eq(0)]
     if train.empty or validation.empty:
         raise ValueError("Both training and validation need ground-truth Authentic reviews")
@@ -60,12 +62,17 @@ def main(assigned, config, base_dir=None, *, tokenizer=None, model=None):
                       config["training"]["gradient_accumulation_steps"],
                       config["training"]["mixed_precision"])
     directory = resolve_path(config["output"]["checkpoint_dir"])
+    if (directory / "best.pt").exists():
+        raise FileExistsError(f"Use a fresh checkpoint directory: {directory}")
     directory.mkdir(parents=True, exist_ok=True)
     if hasattr(tokenizer, "save_pretrained"):
         tokenizer.save_pretrained(directory / "tokenizer")
     metadata = {
         "augmentation_usage": augmentation_summary(train),
         "dataset_sha256": fingerprint(assigned),
+        "split_assignment_sha256": split_assignment_fingerprint(assigned),
+        "original_cohort_sha256": fingerprint(originals),
+        "media_manifest_sha256": cache.signature.get("media_manifest_sha256"),
         "fit_review_ids": train.review_id.tolist(),
         "validation_review_ids": validation.review_id.tolist(),
         "fit_product_ids": sorted(train.product_id.unique().tolist()),
@@ -76,7 +83,7 @@ def main(assigned, config, base_dir=None, *, tokenizer=None, model=None):
                              for name in ("torch", "torchvision", "transformers", "numpy", "pandas")},
         "input": "review_text and buyer images; no quality labels, stars, or listing metadata",
         "sentiment_target_policy": SENTIMENT_TARGET_POLICY,
-        "sentiment_targets": "multi-hot distinct polarities per category; independent sigmoid/BCE",
+        "sentiment_targets": "one resolved polarity per category; three-class cross-entropy",
         "evidence_policy": "full review context at prediction; no learned span extraction",
     }
     best_score, history = -1.0, []
@@ -98,7 +105,6 @@ def main(assigned, config, base_dir=None, *, tokenizer=None, model=None):
                 "model_state_dict": model.state_dict(), "config": config,
                 "text_backbone_config": model.text_encoder.backbone.config.to_dict(),
                 "clip_dimension": cache.dimension, "threshold": threshold,
-                "sentiment_threshold": metrics["sentiment_threshold"],
                 "sentiment_target_policy": SENTIMENT_TARGET_POLICY,
                 "epoch": epoch, "validation_metrics": metrics, "training_metadata": metadata,
             }

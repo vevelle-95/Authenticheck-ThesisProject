@@ -21,10 +21,16 @@ class ClipFeatureCache:
             'requested_revision': config['model'].get('clip_revision', 'main'),
             'max_images': config['data'].get('max_images', 5),
         }
+        manifest = config['data'].get('media_manifest')
+        self.frozen_media = None
+        if manifest:
+            from stage1.frozen_media import FrozenMedia
+            self.frozen_media = FrozenMedia(resolve_path(manifest))
+            self.signature['media_manifest_sha256'] = self.frozen_media.digest
         self.metadata = json.loads(self.metadata_path.read_text(encoding='utf-8')) if self.metadata_path.exists() else None
         if self.metadata and self.metadata['signature'] != self.signature:
             raise ValueError('CLIP configuration changed. Use a new output.clip_cache directory.')
-        self.images = ImageStore(resolve_path(config['output']['image_cache']))
+        self.images = ImageStore(resolve_path(config['output']['image_cache']), frozen_media=self.frozen_media)
 
     @property
     def dimension(self):

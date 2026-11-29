@@ -10,6 +10,7 @@ DATA_DIR = PROJECT_ROOT / "data"
 DEFAULT_DATA_PATH = DATA_DIR / "test_reviews.csv"
 DEFAULT_SPLITS_PATH = DATA_DIR / "splits_dataset.json"
 DEFAULT_BUNDLE = PROJECT_ROOT / "models" / "own_model_v2"
+DEFAULT_INFERENCE_BUNDLE = PROJECT_ROOT / "models" / "retrain_real_v5"
 DEFAULT_ROBERTA_DIR = DEFAULT_BUNDLE / "dost_roberta"
 DEFAULT_OOF_PATH = DATA_DIR / "oof_probabilities.csv"
 DEFAULT_FEATURES_PATH = DATA_DIR / "6d_features.csv"
@@ -29,11 +30,12 @@ ROBERTA_TARGET_COLUMN = "text_label"
 QUALITY_TEXT_POLICY = "review-first-bounded-context-v1"
 QUALITY_CONTEXT_TOKENS = 28
 QUALITY_TITLE_TOKENS = 10
-MODEL_VERSION = "authenticheck-2.2"
+MODEL_VERSION = "authenticheck-2.3"
 TAXONOMY_VERSION = "fixed-ten-v1"
 SENSORY_POLICY = "annotation-guidelines-only"
-SENTIMENT_TARGET_POLICY = "category-polarity-multilabel-v2"
-ABSA_EVALUATION_PROTOCOL = "ten-aspect-multilabel-v2"
+SENTIMENT_TARGET_POLICY = "category-single-polarity-v3"
+EVALUATION_REPORT_VERSION = "authenticheck-evaluation-v3"
+ABSA_EVALUATION_PROTOCOL = "ten-aspect-single-polarity-v3"
 CLASS_NAMES = ("authentic", "deceptive", "liv", "irrelevant")
 POLARITIES = ("Negative", "Neutral", "Positive")
 ASPECTS = (
@@ -65,16 +67,28 @@ QUALITY_ALIASES.update({name: 2 for name in (
 def get_inference_bundle():
     """Select the API bundle without changing the default training destination."""
     configured = os.getenv("AUTHENTICHECK_MODEL_BUNDLE", "").strip()
-    bundle = Path(configured).expanduser() if configured else DEFAULT_BUNDLE
+    bundle = Path(configured).expanduser() if configured else DEFAULT_INFERENCE_BUNDLE
     if not bundle.is_absolute():
         bundle = PROJECT_ROOT / bundle
     return bundle.resolve()
 
 
+BLANK_REVIEW_POLICY = "empty-or-whitespace-review-is-liv-v1"
+
+
+def review_text_is_blank(value):
+    """Missing buyer text is LIV, regardless of listing text, stars or photos."""
+    if value is None or (isinstance(value, float) and math.isnan(value)):
+        return True
+    if not isinstance(value, str):
+        raise ValueError("Review text must be a string")
+    return not value.strip()
+
+
 def quality_input_text(record):
     """Keep field boundaries so tokenization can protect the buyer review.
 
-    Missing listing context is allowed; the buyer review itself must be present.
+    Missing buyer text is represented without inventing review content.
     Only text fields are included, never labels, IDs, stars, or annotations.
     """
     parts = (
@@ -89,8 +103,6 @@ def quality_input_text(record):
         if not isinstance(value, str):
             raise ValueError("Product title, description, and review text must be strings")
         value = " ".join(value.split())
-        if index == 2 and not value:
-            raise ValueError("Review text cannot be empty")
         cleaned.append(value)
     title, description, review = cleaned
     return f"Review: {review}\nProduct title: {title}\nProduct description: {description}"
@@ -98,16 +110,14 @@ def quality_input_text(record):
 
 def quality_input_parts(text):
     """Read our three-field format; plain strings remain review-only inputs."""
-    if not isinstance(text, str) or not text.strip():
-        raise ValueError("Review text cannot be empty")
+    if review_text_is_blank(text):
+        return "", "", ""
     lines = text.splitlines()
     prefixes = ("Review: ", "Product title: ", "Product description: ")
     if len(lines) == 3 and all(line.startswith(prefix) for line, prefix in zip(lines, prefixes)):
         review, title, description = [line[len(prefix):] for line, prefix in zip(lines, prefixes)]
     else:
         review, title, description = " ".join(text.split()), "", ""
-    if not review.strip():
-        raise ValueError("Review text cannot be empty")
     return review, title, description
 
 
@@ -150,6 +160,10 @@ def quality_input_pairs(tokenizer, texts, max_length=MAX_LENGTH):
     pairs = []
     for text in texts:
         review, title, description = quality_input_parts(text)
+        if not review.strip():
+            # Never let listing text stand in for missing buyer text.
+            pairs.append(("", ""))
+            continue
         title = _token_prefix(tokenizer, title, title_limit)
         description = _token_prefix(tokenizer, description, context_limit - _token_count(tokenizer, title))
         context = _token_prefix(tokenizer, " ".join(part for part in (title, description) if part), context_limit)
@@ -181,15 +195,32 @@ def map_polarity(value):
     return _label(value, POLARITIES, {name.lower(): i for i, name in enumerate(POLARITIES)})
 
 
-def sentiment_indices(probabilities, threshold=0.5):
-    """Keep every supported polarity; a present aspect gets at least one label."""
-    if not 0 < threshold < 1:
-        raise ValueError("Sentiment threshold must lie strictly between 0 and 1")
+def normalize_polarity(values):
+    """Resolve distinct sentiments for one review/category, or return None when absent."""
+    distinct = {map_polarity(value) for value in values}
+    if not distinct:
+        return None
+    if {0, 2} <= distinct:
+        return 1
+    return next(iter(distinct - {1}), 1)
+
+
+def category_polarities(items):
+    """Normalize records with category and sentiment fields, without altering evidence."""
+    groups = {}
+    for item in items:
+        category = item.get("category", item.get("aspect"))
+        if category not in ASPECTS:
+            raise ValueError(f"Unknown aspect category {category!r}")
+        groups.setdefault(category, []).append(item["sentiment"])
+    return {category: normalize_polarity(groups[category]) for category in ASPECTS if category in groups}
+
+
+def sentiment_index(probabilities):
     if len(probabilities) != len(POLARITIES) or any(
             not math.isfinite(float(value)) or not 0 <= value <= 1 for value in probabilities):
         raise ValueError("Expected three finite sentiment probabilities from 0 to 1")
-    selected = [index for index, value in enumerate(probabilities) if value >= threshold]
-    return selected or [max(range(len(POLARITIES)), key=lambda index: probabilities[index])]
+    return max(range(len(POLARITIES)), key=lambda index: probabilities[index])
 
 
 def normalize_rating(value):
@@ -252,3 +283,15 @@ def parse_annotations(value, text, product_category=""):
             entry["evidence"].append(evidence)
     return [grouped[(category, polarity)] for category in ASPECTS for polarity in range(len(POLARITIES))
             if (category, polarity) in grouped]
+
+
+def normalize_annotations(value, text):
+    """Return one target per category and retain the original annotated polarities and spans."""
+    raw = parse_annotations(value, text)
+    return [
+        {"category": category, "sentiment": polarity,
+         "evidence": list(dict.fromkeys(span for item in raw if item["category"] == category
+                                        for span in item["evidence"])),
+         "source_evidence": [item for item in raw if item["category"] == category]}
+        for category, polarity in category_polarities(raw).items()
+    ]

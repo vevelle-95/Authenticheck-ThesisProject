@@ -1,4 +1,4 @@
-"""Aspect BCE plus masked multi-label sentiment BCE, with CUDA AMP and accumulation."""
+"""Aspect BCE plus masked three-class sentiment cross-entropy, with CUDA AMP and accumulation."""
 
 import torch
 import torch.nn.functional as F
@@ -12,9 +12,9 @@ def move_inputs(batch, device):
 
 def aspect_sentiment_loss(outputs, aspect_targets, sentiment_targets):
     detection = F.binary_cross_entropy_with_logits(outputs["aspect_logits"], aspect_targets)
-    active = sentiment_targets.sum(-1) > 0
-    losses = F.binary_cross_entropy_with_logits(outputs["sentiment_logits"], sentiment_targets, reduction="none").mean(-1)
-    sentiment = losses[active].mean() if active.any() else outputs["sentiment_logits"].sum() * 0
+    active = sentiment_targets.ne(-100)
+    sentiment = (F.cross_entropy(outputs["sentiment_logits"][active], sentiment_targets[active])
+                 if active.any() else outputs["sentiment_logits"].sum() * 0)
     return detection + sentiment
 
 

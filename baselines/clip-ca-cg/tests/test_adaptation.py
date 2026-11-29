@@ -107,7 +107,7 @@ class AdaptationTests(unittest.TestCase):
             for category in ('functionality', 'performance', 'sensory_experience', 'packaging')])
         aspects, sentiments = build_targets(annotations)
         self.assertEqual(int(aspects.sum()), 4)
-        self.assertEqual(int(sentiments.sum()), 4)
+        self.assertEqual(int((sentiments == 2).sum()), 4)
 
     def test_old_checkpoint_is_rejected_instead_of_relabeling_six_outputs(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -168,7 +168,7 @@ class AdaptationTests(unittest.TestCase):
                 self.assertIsNone(images.load('https://example.com/private.jpg'))
                 download.assert_not_called()
 
-    def test_mixed_polarities_are_preserved_and_absence_is_not_neutral(self):
+    def test_mixed_polarities_resolve_to_neutral_and_absence_is_ignored(self):
         annotations = parse_annotations(json.dumps([
             {'category': 'design', 'text': 'comfortable', 'sentiment': 'positive'},
             {'category': 'design', 'text': 'hard to grip', 'sentiment': 'negative'},
@@ -177,23 +177,23 @@ class AdaptationTests(unittest.TestCase):
         ]))
         aspects, sentiments = build_targets(annotations)
         self.assertEqual(aspects.sum(), 2)
-        np.testing.assert_allclose(sentiments[ASPECTS.index('design')], [1, 0, 1])
-        self.assertEqual(sentiments[ASPECTS.index('performance'), 2], 1)
-        self.assertEqual(sentiments[ASPECTS.index('value')].sum(), 0)
+        self.assertEqual(sentiments[ASPECTS.index('design')], 1)
+        self.assertEqual(sentiments[ASPECTS.index('performance')], 2)
+        self.assertEqual(sentiments[ASPECTS.index('value')], -100)
 
     def test_sentiment_loss_ignores_unannotated_aspects(self):
         logits = torch.zeros(1, len(ASPECTS), 3, requires_grad=True)
         outputs = {'aspect_logits': torch.zeros(1, len(ASPECTS), requires_grad=True), 'sentiment_logits': logits}
-        targets = torch.zeros(1, len(ASPECTS), 3)
-        targets[0, 0, [0, 2]] = 1
+        targets = torch.full((1, len(ASPECTS)), -100, dtype=torch.long)
+        targets[0, 0] = 1
         aspects = torch.zeros(1, len(ASPECTS))
         aspects[0, 0] = 1
         aspect_sentiment_loss(outputs, aspects, targets).backward()
         self.assertGreater(float(logits.grad[0, 0].abs().sum()), 0)
         self.assertEqual(float(logits.grad[0, 1:].abs().sum()), 0)
-        self.assertLess(float(logits.grad[0, 0, 0]), 0)
-        self.assertLess(float(logits.grad[0, 0, 2]), 0)
-        self.assertGreater(float(logits.grad[0, 0, 1]), 0)
+        self.assertGreater(float(logits.grad[0, 0, 0]), 0)
+        self.assertGreater(float(logits.grad[0, 0, 2]), 0)
+        self.assertLess(float(logits.grad[0, 0, 1]), 0)
 
     def test_shared_manifest_rejects_product_leakage(self):
         frame = fixture_frame()
@@ -315,7 +315,8 @@ class AdaptationTests(unittest.TestCase):
             checkpoint_path = train(frame, config, tokenizer=TinyTokenizer(), model=model)
             checkpoint = load_checkpoint(checkpoint_path)
             self.assertEqual(checkpoint['aspects'], list(ASPECTS))
-            self.assertTrue(0 < checkpoint['sentiment_threshold'] < 1)
+            self.assertNotIn('sentiment_threshold', checkpoint)
+            self.assertTrue(0 < checkpoint['threshold'] < 1)
             expected = set(frame.loc[frame.partition.eq('train') & frame.label.eq(0), 'review_id'])
             self.assertEqual(set(checkpoint['training_metadata']['fit_review_ids']), expected)
             self.assertFalse(set(checkpoint['training_metadata']['fit_review_ids']) & set(frame.loc[frame.partition.eq('test'), 'review_id']))
@@ -331,15 +332,15 @@ class AdaptationTests(unittest.TestCase):
             self.assertEqual(raw['sentiment_probabilities'].shape[1:], (10, 3))
             forced = format_aspects('unseen context', np.ones(len(ASPECTS)),
                                     np.tile([0.9, 0.1, 0.8], (len(ASPECTS), 1)), 0.5)
-            self.assertEqual(len(forced), 20)
+            self.assertEqual(len(forced), 10)
             self.assertEqual({item['category'] for item in forced}, set(ASPECTS))
-            self.assertEqual({item['sentiment'] for item in forced}, {'negative', 'positive'})
+            self.assertEqual({item['sentiment'] for item in forced}, {'negative'})
             self.assertEqual(set(forced[0]), {'category', 'text', 'sentiment'})
             self.assertTrue(all(item['text'] == 'unseen context' for item in forced))
             labeled_test = frame[frame.partition.eq('test') & frame.label.eq(0)]
             _, labeled_raw, _ = predict_frame(labeled_test, checkpoint_path, tokenizer=TinyTokenizer(), model=tiny_model(config))
             report = evaluation_report(labeled_test, labeled_raw, checkpoint)
-            metrics = compute_metrics(labeled_raw, checkpoint['threshold'], checkpoint['sentiment_threshold'])
+            metrics = compute_metrics(labeled_raw, checkpoint['threshold'])
             self.assertEqual(report['metrics']['gold_category_sentiment']['macro_f1'], metrics['gold_category_sentiment']['macro_f1'])
             self.assertEqual(len(report['records']), len(labeled_test))
             self.assertEqual(report['records'][0]['product_id'], 'p3')
@@ -385,8 +386,8 @@ class SharedAugmentationTests(unittest.TestCase):
             self.assertEqual(baseline.text_target.tolist(), own.text_target.tolist())
             for column in ('review_id', 'product_id', 'review_text', 'partition', 'fold', 'source_review_id', 'image_urls'):
                 self.assertEqual(own[column].tolist(), baseline[column].tolist())
-            self.assertEqual(baseline.iloc[-1].annotations, {'product_quality': {0, 2}})
-            self.assertEqual({a['sentiment'] for a in own.iloc[-1].annotations}, {0, 2})
+            self.assertEqual(baseline.iloc[-1].annotations, {'product_quality': {1}})
+            self.assertEqual({a['sentiment'] for a in own.iloc[-1].annotations}, {1})
             self.assertEqual(len(baseline[baseline.partition.eq('test')]), len(original[original.partition.eq('test')]))
             # Changing accepted synthetic content invalidates checkpoint provenance.
             draft['review_text'] = 'Still fragile here and sturdy there.'

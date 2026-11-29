@@ -22,14 +22,17 @@ def public_image_url(url):
 
 
 class ImageStore:
-    def __init__(self, directory, max_bytes=5 * 1024 * 1024):
+    def __init__(self, directory, max_bytes=5 * 1024 * 1024, *, frozen_media=None):
         self.directory = Path(directory)
         self.max_bytes = max_bytes
+        self.frozen_media = frozen_media
 
     def path_for(self, url):
         return self.directory / (hashlib.sha256(url.encode()).hexdigest() + '.img')
 
     def load(self, url, download=True):
+        if self.frozen_media is not None:
+            return self.frozen_media(url)
         path = self.path_for(url)
         if not path.is_file() and download:
             if not public_image_url(url):

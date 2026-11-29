@@ -8,7 +8,7 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import StratifiedGroupKFold
 
-from model_contract import SEED, map_quality, normalize_rating, parse_annotations, parse_image_urls, quality_input_text
+from model_contract import SEED, map_quality, normalize_rating, normalize_annotations, parse_image_urls, quality_input_text
 
 SPLIT_VERSION = "product-70-15-15-oof5-v1"
 
@@ -26,10 +26,14 @@ def load_reviews(path, require_annotations=False):
         raise ValueError("The dataset is empty")
     for column in ("review_id", "product_id", "review_text"):
         frame[column] = frame[column].astype(str).str.strip()
-        if frame[column].eq("").any():
+        if column != "review_text" and frame[column].eq("").any():
             raise ValueError(f"{column} cannot be blank")
     if frame.review_id.duplicated().any():
         raise ValueError("review_id must uniquely identify each review")
+    blank = frame.review_text.eq("")
+    frame.loc[blank, ["text_label", "ground_truth"]] = "vague"
+    if "aspect_annotations" in frame:
+        frame.loc[blank, "aspect_annotations"] = "[]"
     frame["label"] = frame.ground_truth.map(map_quality)
     frame["text_target"] = frame.text_label.map(map_quality)
     frame["normalized_rating"] = frame.star_rating.map(normalize_rating)
@@ -40,10 +44,17 @@ def load_reviews(path, require_annotations=False):
         quality_input_text(row)
     if require_annotations:
         frame["annotations"] = [
-            parse_annotations(row.aspect_annotations, row.review_text)
+            normalize_annotations(row.aspect_annotations, row.review_text)
             if row.label == 0 else [] for row in frame.itertuples()
         ]
     return frame.reset_index(drop=True)
+
+
+def original_reviews(frame):
+    """Original research records, excluding any appended text fitting variants."""
+    if "source_review_id" in frame:
+        return frame[frame.source_review_id.eq("")]
+    return frame
 
 
 def fingerprint(frame):
@@ -54,9 +65,16 @@ def fingerprint(frame):
     return hashlib.sha256(json.dumps(records, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 
+def split_assignment_fingerprint(assigned):
+    assignments = assigned.sort_values("review_id")[["review_id", "product_id", "partition", "fold"]]
+    return hashlib.sha256(assignments.to_json(orient="records", force_ascii=False).encode()).hexdigest()
+
+
 def _review_text_keys(frame):
     """Compare text without case or whitespace differences; preserve source text."""
-    return frame.review_text.map(lambda text: " ".join(text.split()).casefold())
+    keys = frame.review_text.map(lambda text: " ".join(text.split()).casefold())
+    # Absence of text is not evidence that two reviews share a source.
+    return keys.where(keys.ne(""), frame.review_id.map(lambda value: ("blank_review", value)))
 
 
 def _split_groups(frame):
@@ -159,6 +177,9 @@ def read_splits(frame, path):
         raise ValueError("Product leakage between partitions")
     if joined.groupby(_review_text_keys(joined)).partition.nunique().max() != 1:
         raise ValueError("Duplicate review text leakage between partitions; regenerate splits")
+    for partition, records in joined.groupby("partition"):
+        if set(records.label) != set(range(4)):
+            raise ValueError(f"Partition {partition} does not cover all four quality classes")
     training = joined[joined.partition.eq("train")]
     if set(training.fold) != set(range(5)) or training.groupby("product_id").fold.nunique().max() != 1:
         raise ValueError("Invalid or leaking OOF fold assignments")
@@ -166,6 +187,9 @@ def read_splits(frame, path):
         raise ValueError("Duplicate review text leakage between OOF folds; regenerate splits")
     if not joined.loc[~joined.partition.eq("train"), "fold"].eq(-1).all():
         raise ValueError("Validation/test records cannot belong to training folds")
+    for fold in range(5):
+        if set(training.loc[training.fold.ne(fold), "label"]) != set(range(4)):
+            raise ValueError(f"OOF fold {fold} does not cover all four fitting classes")
     return joined
 
 
@@ -177,7 +201,7 @@ def load_experiment(data, splits, augmentations=None, require_annotations=False,
     combined = append_augmentations(assigned, augmentations, allow_unreviewed=allow_unreviewed)
     if require_annotations and combined is not assigned:
         combined["annotations"] = [
-            parse_annotations(row.aspect_annotations, row.review_text) if row.label == 0 else []
+            normalize_annotations(row.aspect_annotations, row.review_text) if row.label == 0 else []
             for row in combined.itertuples()
         ]
     return combined

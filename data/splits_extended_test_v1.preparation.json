@@ -1,0 +1,28 @@
+{
+  "added_reviews": 239,
+  "added_products": 4,
+  "excluded_duplicates": [
+    {
+      "review_id": "review_01677",
+      "product_id": "prod_43",
+      "review_text": "Effectiveness: Very Good | I\u2019ve been using this product for only 10 days, maganda siya EFFECTIVE. Naghanap talaga ako ng cheapest price yet effective and tinry ko to. And yes I\u2019m loving the result. User ako before ng kilalang brand which is the Ol*y same effect lang siya well si Ol*y 3days makikita na result but this one mabagal pero 10 days is not bad na and is more cheaper in price. GANDA! Glass Skin Achieved. Highly recommended po. Will definitely order again soon."
+    }
+  ],
+  "base_content_matches_parent_fingerprint": false,
+  "base_dataset_sha256": "9a178f419ad8be0c92d72ae1d17efc2cf214e5426a7ffa6019b74d1334d2c358",
+  "partitions": {
+    "test": {
+      "reviews": 469,
+      "products": 8
+    },
+    "train": {
+      "reviews": 1086,
+      "products": 20
+    },
+    "validation": {
+      "reviews": 240,
+      "products": 4
+    }
+  },
+  "trained_model_evaluation": "Exact-fingerprint evaluators require explicit external-test support. Do not change trained metadata to bypass provenance checks."
+}

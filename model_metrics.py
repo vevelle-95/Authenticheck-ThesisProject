@@ -6,7 +6,7 @@ import json
 import numpy as np
 from sklearn.metrics import accuracy_score, confusion_matrix, precision_recall_fscore_support, multilabel_confusion_matrix
 
-from model_contract import ASPECTS, CLASS_NAMES, POLARITIES, ABSA_EVALUATION_PROTOCOL, SENTIMENT_TARGET_POLICY, sentiment_indices
+from model_contract import ASPECTS, CLASS_NAMES, POLARITIES, ABSA_EVALUATION_PROTOCOL, SENTIMENT_TARGET_POLICY, category_polarities
 
 
 def classification_metrics(targets, predictions, labels):
@@ -26,7 +26,7 @@ def classification_metrics(targets, predictions, labels):
 def aspect_filtering_ablation(gold, filtered, unfiltered):
     """Paired product/aspect errors, weighting each review equally within an aspect.
 
-    Each distinct polarity contributes once to a review/aspect mean. Undefined
+    Each review contributes one resolved polarity per aspect. Undefined
     scores remain None; summaries use the intersection of defined model scores
     and gold scores, and explicitly report exclusions and missing predictions.
     """
@@ -54,14 +54,8 @@ def aspect_filtering_ablation(gold, filtered, unfiltered):
         for row in rows:
             if authentic_only and row['label'] != 'authentic':
                 continue
-            polarities = {}
-            for item in row['aspectSentiment']:
-                category, sentiment = item['category'], item['sentiment'].lower()
-                if category not in ASPECTS or sentiment not in ('negative', 'neutral', 'positive'):
-                    raise ValueError('Invalid aspect/sentiment in aggregation')
-                polarities.setdefault(category, set()).add({'negative': -1, 'neutral': 0, 'positive': 1}[sentiment])
-            for category, distinct in polarities.items():
-                values.setdefault((row['product_id'], category), []).append(sum(distinct) / len(distinct))
+            for category, polarity in category_polarities(row['aspectSentiment']).items():
+                values.setdefault((row['product_id'], category), []).append(polarity - 1)
         return values
 
     cohorts = [aggregates(gold, True), aggregates(filtered, True), aggregates(unfiltered, False)]
@@ -111,8 +105,8 @@ def aspect_filtering_ablation(gold, filtered, unfiltered):
                           'improvement': mean([row['improvement'] for row in eligible])})
     eligible = [row for row in pairs if row['paired_eligible']]
     evaluable_aspects = [row for row in summaries if row['paired_product_count']]
-    return {'protocol': 'product-aspect-equal-review-v1', 'aspects': list(ASPECTS),
-            'score_range': [-1, 1], 'aggregation_unit': 'mean_distinct_polarities_per_review_then_mean_reviews_per_aspect',
+    return {'protocol': 'product-aspect-equal-review-v2', 'aspects': list(ASPECTS),
+            'score_range': [-1, 1], 'aggregation_unit': 'one_polarity_per_review_then_mean_reviews_per_aspect',
             'baseline': 'same trained ABSA model without Stage 1 filtering',
             'exclusion_policy': 'Paired MAEs use only product/aspect rows with all three scores defined; missing scores are null, not zero.',
             'per_product_aspect': pairs, 'by_aspect': summaries,
@@ -158,37 +152,17 @@ def multilabel_metrics(targets, predictions, labels):
             "multilabel_confusion_matrices": matrices.tolist()}
 
 
-def sentiment_predictions(probabilities, threshold):
-    values = np.asarray(probabilities, dtype=float).reshape(-1, len(POLARITIES))
-    result = np.zeros_like(values, dtype=int)
-    for index, row in enumerate(values):
-        result[index, sentiment_indices(row, threshold)] = 1
-    return result
-
-
-def select_sentiment_threshold(targets, probabilities):
-    if not len(targets):
-        raise ValueError("Validation needs annotated Authentic review/category polarity instances")
-    candidates = [round(value, 2) for value in np.arange(0.1, 0.91, 0.05)]
-    return max(candidates, key=lambda value: (
-        multilabel_metrics(targets, sentiment_predictions(probabilities, value), POLARITIES)["macro_f1"],
-        -abs(value - 0.5),
-    ))
-
-
 def _pair_set(items):
-    pairs = set()
-    for item in items:
-        category, sentiment = item["category"], str(item["sentiment"]).lower()
-        if category not in ASPECTS or sentiment not in [label.lower() for label in POLARITIES]:
-            raise ValueError("Invalid aspect/sentiment pair in ABSA evaluation")
-        pairs.add((category, sentiment))
-    return pairs
+    polarities = category_polarities(items)
+    if len(polarities) != len(items):
+        raise ValueError("ABSA evaluation requires one polarity per review and category")
+    return {(category, POLARITIES[polarity].lower()) for category, polarity in polarities.items()}
 
 
 def _score_absa_records(records):
     detection_gold, detection_pred, sentiment_gold, sentiment_pred, joint_gold, joint_pred = [], [], [], [], [], []
     polarities = [label.lower() for label in POLARITIES]
+    missing, extra = 0, 0
     for record in records:
         gold, predicted = _pair_set(record["gold_pairs"]), _pair_set(record["predicted_pairs"])
         conditioned = _pair_set(record["gold_category_predictions"])
@@ -200,19 +174,23 @@ def _score_absa_records(records):
             raise ValueError("Gold-category sentiment predictions must cover exactly the gold aspects")
         detection_gold.append([int(category in categories) for category in ASPECTS])
         detection_pred.append([int(category in detected) for category in ASPECTS])
+        missing += len(categories - detected)
+        extra += len(detected - categories)
+        gold_by_category, conditioned_by_category = dict(gold), dict(conditioned)
         for category in ASPECTS:
             if category in categories:
-                sentiment_gold.append([int((category, polarity) in gold) for polarity in polarities])
-                sentiment_pred.append([int((category, polarity) in conditioned) for polarity in polarities])
+                sentiment_gold.append(gold_by_category[category])
+                sentiment_pred.append(conditioned_by_category[category])
         joint_gold.append([int((category, polarity) in gold) for category in ASPECTS for polarity in polarities])
         joint_pred.append([int((category, polarity) in predicted) for category in ASPECTS for polarity in polarities])
     return {"category_detection": multilabel_metrics(detection_gold, detection_pred, ASPECTS),
-            "gold_category_sentiment": multilabel_metrics(sentiment_gold, sentiment_pred, POLARITIES),
+            "gold_category_sentiment": classification_metrics(sentiment_gold, sentiment_pred, polarities),
+            "missing_aspect_count": missing, "extra_aspect_count": extra,
             "aspect_sentiment_pairs": multilabel_metrics(joint_gold, joint_pred,
                 [f"{category}/{polarity}" for category in ASPECTS for polarity in polarities])}
 
 
-def absa_evaluation_report(records, *, aspect_threshold, sentiment_threshold, aspect_thresholds=None):
+def absa_evaluation_report(records, *, aspect_threshold, aspect_thresholds=None):
     """Identical standalone ABSA scoring for both models, without a quality gate."""
     if len({row["review_id"] for row in records}) != len(records):
         raise ValueError("ABSA evaluation review IDs must be unique")
@@ -230,7 +208,6 @@ def absa_evaluation_report(records, *, aspect_threshold, sentiment_threshold, as
             "cohort_sha256": signature, "review_count": len(records), "product_count": len(products),
             "aspect_threshold": float(aspect_threshold),
             "aspect_thresholds": dict(aspect_thresholds or {}),
-            "sentiment_threshold": float(sentiment_threshold),
             "metrics": _score_absa_records(ordered),
             "per_product_metrics": [{"product_id": product, **_score_absa_records(
                 [row for row in ordered if row["product_id"] == product])} for product in products],
