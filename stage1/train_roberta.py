@@ -8,13 +8,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from model_contract import (
     BASE_MODEL, BATCH_SIZE, CLASS_NAMES, DEFAULT_DATA_PATH, DEFAULT_ROBERTA_DIR,
-    DEFAULT_SPLITS_PATH, EPOCHS, INPUT_VERSION, LEARNING_RATE, MAX_LENGTH, SEED,
+    EPOCHS, INPUT_VERSION, LEARNING_RATE, MAX_LENGTH, SEED,
     QUALITY_CONTEXT_TOKENS, QUALITY_TEXT_POLICY, QUALITY_TITLE_TOKENS, ROBERTA_TARGET_COLUMN,
     quality_input_pairs, quality_input_text,
 )
 from model_data import fingerprint, load_experiment
 from training_augmentation import augmentation_summary
 from model_metrics import classification_metrics
+from model_device import get_device
 
 QUALITY_WEIGHTING_POLICIES = ('uniform', 'source-balanced')
 
@@ -137,6 +138,7 @@ def fit_roberta(train_frame, validation_frame, output, *, base_model=BASE_MODEL,
     model.config.quality_weighting = quality_weighting
     if low_memory:
         model.config.use_cache = False
+    device = get_device()
     memory_options = {"gradient_checkpointing": True,
         "gradient_checkpointing_kwargs": {"use_reentrant": False},
         "fp16": torch.cuda.is_available(), "optim": "adafactor"} if low_memory else {}
@@ -161,7 +163,7 @@ def fit_roberta(train_frame, validation_frame, output, *, base_model=BASE_MODEL,
         num_train_epochs=epochs, eval_strategy="epoch" if validating else "no",
         save_strategy="epoch" if validating else "no", save_total_limit=1,
         load_best_model_at_end=validating, metric_for_best_model="macro_f1",
-        greater_is_better=True, use_cpu=not torch.cuda.is_available(), seed=seed, data_seed=seed,
+        greater_is_better=True, use_cpu=device.type == "cpu", seed=seed, data_seed=seed,
         report_to="none", dataloader_pin_memory=torch.cuda.is_available(),
         remove_unused_columns=quality_weighting == 'uniform',
         **memory_options,
@@ -250,6 +252,13 @@ def predict_probabilities(model, tokenizer, frame, batch_size=16, max_length=Non
     import numpy as np
     import torch
 
+    blank = frame.review_text.fillna("").str.strip().eq("").to_numpy()
+    if blank.any():
+        result = np.tile([0.0, 0.0, 1.0, 0.0], (len(frame), 1))
+        if not blank.all():
+            result[~blank] = predict_probabilities(model, tokenizer, frame.loc[~blank], batch_size, max_length)
+        return result
+
     max_length = max_length or model.config.review_max_length
     model.eval()
     probabilities = []
@@ -270,12 +279,13 @@ def predict_probabilities(model, tokenizer, frame, batch_size=16, max_length=Non
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--data", default=str(DEFAULT_DATA_PATH))
-    parser.add_argument("--splits", default=str(DEFAULT_SPLITS_PATH))
+    parser.add_argument("--splits", required=True, help="Explicit experiment split manifest")
     parser.add_argument("--augmentations", help="Approved training-only augmentation CSV; use the same file throughout the experiment")
     parser.add_argument("--allow-unreviewed-augmentations", action="store_true", help="Experimental run: include pending drafts without marking them approved")
     parser.add_argument("--output", default=str(DEFAULT_ROBERTA_DIR))
     parser.add_argument("--base-model", default=BASE_MODEL)
     parser.add_argument("--epochs", type=int, default=EPOCHS)
+    parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--batch-size", type=int, default=BATCH_SIZE)
     parser.add_argument("--max-length", type=int, default=MAX_LENGTH)
     parser.add_argument("--low-memory", action="store_true")
@@ -295,7 +305,7 @@ def main():
     fit_roberta(
         assigned[assigned.partition.eq("train")], assigned[assigned.partition.eq("validation")],
         args.output, base_model=args.base_model, epochs=args.epochs,
-        batch_size=args.batch_size, max_length=args.max_length, low_memory=args.low_memory,
+        batch_size=args.batch_size, max_length=args.max_length, low_memory=args.low_memory, seed=args.seed,
         resume_from_checkpoint=args.resume_from_checkpoint,
         quality_weighting=args.quality_weighting,
     )

@@ -8,21 +8,20 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import numpy as np
 import pandas as pd
-import xgboost as xgb
 from sklearn.utils.class_weight import compute_sample_weight
 from model_contract import (
     CLASS_NAMES, DEFAULT_BUNDLE, DEFAULT_DATA_PATH, DEFAULT_FEATURES_PATH,
-    DEFAULT_SPLITS_PATH, FEATURE_COLUMNS, INPUT_VERSION,
+    FEATURE_COLUMNS, INPUT_VERSION, SEED,
 )
-from model_data import fingerprint, load_experiment
+from model_data import fingerprint, load_experiment, original_reviews, split_assignment_fingerprint
 from training_augmentation import augmentation_summary
 from model_metrics import classification_metrics
 
-XGB_WEIGHTING_POLICIES = ('row-balanced', 'source-class-balanced')
+XGB_WEIGHTING_POLICIES = ('row-balanced', 'source-class-balanced', 'uniform')
 
 
 def training_sample_weights(train, assigned, policy='row-balanced'):
-    """Keep equal class mass, optionally giving equal mass to sources per class."""
+    """Select unweighted fitting or balance class/source influence."""
     if policy not in XGB_WEIGHTING_POLICIES:
         raise ValueError('Unknown XGBoost sample weighting policy')
     if train.review_id.duplicated().any() or assigned.review_id.duplicated().any():
@@ -30,6 +29,8 @@ def training_sample_weights(train, assigned, policy='row-balanced'):
     rows = assigned.set_index('review_id').loc[train.review_id].copy()
     if not rows.partition.eq('train').all() or not np.array_equal(rows.label.to_numpy(), train.ground_truth.to_numpy()):
         raise ValueError('Sample weights must use aligned training rows and ground_truth')
+    if policy == 'uniform':
+        return None, None
     if policy == 'row-balanced':
         return compute_sample_weight('balanced', train.ground_truth), None
     sources = rows.get('source_review_id', pd.Series('', index=rows.index)).fillna('')
@@ -57,7 +58,8 @@ def training_sample_weights(train, assigned, policy='row-balanced'):
 
 
 def validate_features(features, assigned):
-    expected = assigned[assigned.partition.ne("test")]
+    originals = original_reviews(assigned)
+    expected = originals[originals.partition.ne("test")]
     required = {"review_id", "product_id", "partition", "fold", "ground_truth", "probability_source", *FEATURE_COLUMNS}
     if required.difference(features.columns):
         raise ValueError(f"Missing feature fields: {sorted(required.difference(features.columns))}")
@@ -83,22 +85,24 @@ def validate_features(features, assigned):
     return matched
 
 
-def train_classifier(features, assigned, output, *, quality_weighting='uniform', sample_weighting='row-balanced'):
+def train_classifier(features, assigned, output, *, quality_weighting='uniform', sample_weighting='row-balanced', media=None, seed=SEED):
+    import xgboost as xgb
+
     features = validate_features(features, assigned)
     train = features[features.partition.eq("train")]
     validation = features[features.partition.eq("validation")]
     if set(train.ground_truth) != {0, 1, 2, 3} or validation.empty:
         raise ValueError("All training classes and a nonempty validation partition are required")
     output = Path(output)
-    if sample_weighting != 'row-balanced' and (output.exists() or output.with_suffix('.metadata.json').exists()):
-        raise FileExistsError('Use a fresh output for the source/class-balanced XGBoost candidate')
+    if output.exists() or output.with_suffix('.metadata.json').exists():
+        raise FileExistsError(f'Use a fresh XGBoost output: {output}')
     weights, weight_summary = training_sample_weights(train, assigned, sample_weighting)
     best = None
     trials = []
     for depth in (2, 4, 6):
         for rate in (0.05, 0.1):
             settings = {"n_estimators": 100, "max_depth": depth, "learning_rate": rate}
-            model = xgb.XGBClassifier(**settings, random_state=42, eval_metric="mlogloss", n_jobs=2)
+            model = xgb.XGBClassifier(**settings, random_state=seed, eval_metric="mlogloss", n_jobs=2)
             model.fit(
                 train[list(FEATURE_COLUMNS)], train.ground_truth,
                 sample_weight=weights,
@@ -115,7 +119,9 @@ def train_classifier(features, assigned, output, *, quality_weighting='uniform',
     probabilities = best[1].predict_proba(validation[list(FEATURE_COLUMNS)])
     output.with_suffix(".metadata.json").write_text(json.dumps({
         "augmentation_usage": augmentation_summary(assigned[assigned.review_id.isin(train.review_id)]),
-        "input_version": INPUT_VERSION, "dataset_sha256": fingerprint(assigned),
+        "input_version": INPUT_VERSION, "dataset_sha256": fingerprint(assigned), "seed": seed,
+        "original_cohort_sha256": fingerprint(original_reviews(assigned)), "training_media": media,
+        "split_assignment_sha256": split_assignment_fingerprint(assigned),
         "class_order": list(CLASS_NAMES), "feature_columns": list(FEATURE_COLUMNS),
         "quality_weighting": quality_weighting,
         "xgboost_sample_weighting": sample_weighting, "source_weight_summary": weight_summary,
@@ -131,8 +137,9 @@ def train_classifier(features, assigned, output, *, quality_weighting='uniform',
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--seed", type=int, default=SEED)
     parser.add_argument("--data", default=str(DEFAULT_DATA_PATH))
-    parser.add_argument("--splits", default=str(DEFAULT_SPLITS_PATH))
+    parser.add_argument("--splits", required=True, help="Explicit experiment split manifest")
     parser.add_argument("--augmentations", help="Approved training-only augmentation CSV; use the same file throughout the experiment")
     parser.add_argument("--allow-unreviewed-augmentations", action="store_true", help="Experimental run: include pending drafts without marking them approved")
     parser.add_argument("--features", default=str(DEFAULT_FEATURES_PATH))
@@ -142,10 +149,12 @@ def main():
     assigned = load_experiment(args.data, args.splits, args.augmentations,
                                allow_unreviewed=args.allow_unreviewed_augmentations)
     metadata = json.loads(Path(args.features).with_suffix(".metadata.json").read_text(encoding="utf-8"))
-    if metadata.get("dataset_sha256") != fingerprint(assigned) or metadata.get("input_version") != INPUT_VERSION:
+    if (metadata.get("dataset_sha256") != fingerprint(assigned) or metadata.get("input_version") != INPUT_VERSION
+            or metadata.get("original_cohort_sha256") != fingerprint(original_reviews(assigned))
+            or metadata.get("split_assignment_sha256") != split_assignment_fingerprint(assigned)):
         raise ValueError("Feature metadata does not match this experiment")
     train_classifier(pd.read_csv(args.features, dtype={"review_id": str, "product_id": str}), assigned, args.output,
-                     quality_weighting=metadata.get('quality_weighting', 'uniform'), sample_weighting=args.sample_weighting)
+                     quality_weighting=metadata.get('quality_weighting', 'uniform'), sample_weighting=args.sample_weighting, media=metadata.get('media'), seed=args.seed)
 
 
 if __name__ == "__main__":

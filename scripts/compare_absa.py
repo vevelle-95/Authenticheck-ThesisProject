@@ -6,7 +6,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from model_contract import ABSA_EVALUATION_PROTOCOL, ASPECTS, POLARITIES, SENTIMENT_TARGET_POLICY
+from model_contract import ABSA_EVALUATION_PROTOCOL, EVALUATION_REPORT_VERSION, ASPECTS, POLARITIES, SENTIMENT_TARGET_POLICY
 from model_metrics import absa_evaluation_report
 
 
@@ -14,19 +14,24 @@ def compare_reports(own_report, baseline_report):
     evaluations = []
     for name, report in (("AuthentiCheck", own_report), ("CLIP-CA-CG adaptation", baseline_report)):
         evaluation = report.get("absa_evaluation", {})
-        if (report.get("partition") != "test" or evaluation.get("protocol") != ABSA_EVALUATION_PROTOCOL
+        if (report.get("partition") != "test" or report.get("report_version") != EVALUATION_REPORT_VERSION
+                or evaluation.get("protocol") != ABSA_EVALUATION_PROTOCOL
                 or evaluation.get("sentiment_target_policy") != SENTIMENT_TARGET_POLICY
                 or evaluation.get("aspects") != list(ASPECTS)
                 or evaluation.get("sentiments") != [value.lower() for value in POLARITIES]):
-            raise ValueError(f"{name}: need a new held-out ten-aspect multi-label evaluation report")
+            raise ValueError(f"{name}: need a new held-out ten-aspect single-polarity evaluation report")
         fresh = absa_evaluation_report(evaluation["records"], aspect_threshold=evaluation["aspect_threshold"],
-                                       sentiment_threshold=evaluation["sentiment_threshold"])
+                                       aspect_thresholds=evaluation.get("aspect_thresholds"))
         if fresh["cohort_sha256"] != evaluation.get("cohort_sha256") or fresh["metrics"] != evaluation.get("metrics"):
             raise ValueError(f"{name}: stored metrics/cohort do not match the raw evaluation records")
         evaluations.append((evaluation, fresh))
     (own, own_scored), (baseline, baseline_scored) = evaluations
     if own["cohort_sha256"] != baseline["cohort_sha256"]:
         raise ValueError("ABSA test review IDs, products, review text, image URLs or gold targets differ")
+    if own.get("split_assignment_sha256") != baseline.get("split_assignment_sha256"):
+        raise ValueError("ABSA split assignments differ")
+    if own.get("media_manifest_sha256") != baseline.get("media_manifest_sha256"):
+        raise ValueError("ABSA frozen media manifests differ")
     if not own_scored["review_count"]:
         raise ValueError("Cannot compare empty ABSA test cohorts")
     for partition in ("train", "validation"):
@@ -52,7 +57,7 @@ def compare_reports(own_report, baseline_report):
             "metrics": {"authenticheck": own_scored["metrics"], "baseline": baseline_scored["metrics"]},
             "per_product_pairs": paired,
             "records": {"authenticheck": own_scored["records"], "baseline": baseline_scored["records"]},
-            "statistical_tests": "Not performed; use paired product results under the finalized thesis statistical protocol"}
+            "statistical_tests": "Not performed; use paired product results with scripts/analyze_sops.py"}
 
 
 def main():

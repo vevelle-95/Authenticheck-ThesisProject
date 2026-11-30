@@ -1,0 +1,19 @@
+{
+  "input_version": "product-context-six-features-v5-text-target",
+  "training_sha256": "e149f14d409d8282f4959db4a4ef37ce26ebc023d3bd794fd8e848eab2ccd2a7",
+  "target_column": "text_label",
+  "quality_weighting": "uniform",
+  "source_weight_summary": null,
+  "validation_sha256": "1f4b1a8afa18f828a3f6149424bf23da92fe06c87f7ecf473d4412198079cef5",
+  "epochs": 10,
+  "batch_size": 2,
+  "max_length": 128,
+  "quality_text_policy": "review-first-bounded-context-v1",
+  "seed": 42,
+  "base_model": "dost-asti/RoBERTa-tl-cased",
+  "low_memory_training": false,
+  "fp16": false,
+  "device": "cuda:0",
+  "torch_version": "2.11.0+cu128",
+  "resume_from_checkpoint": null
+}

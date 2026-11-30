@@ -153,3 +153,10 @@ desktop.ini
 !/models/real_only_v1/absa_model/tokenizer/
 !/models/real_only_v1/absa_model/tokenizer/tokenizer.json
 !/models/real_only_v1/absa_model/tokenizer/tokenizer_config.json
+
+# Published AuthentiCheck packages and their matching evaluated seed reports.
+!/models/authenticheck-seed4[234]/
+!/models/authenticheck-seed4[234]/**
+!/results/
+/results/*
+!/results/authenticheck-results-seed4[234].json

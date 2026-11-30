@@ -9,7 +9,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.requests import Request
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator
-from model_contract import MODEL_VERSION as DEFAULT_MODEL_VERSION
+from model_contract import DEFAULT_INFERENCE_BUNDLE, MODEL_VERSION as DEFAULT_MODEL_VERSION, get_inference_bundle
 
 # Configure logging
 logging.basicConfig(
@@ -50,14 +50,18 @@ class RequestLoggingMiddleware(BaseHTTPMiddleware):
             raise
 
 SCHEMA_VERSION = "1.0"
-MODEL_VERSION = os.getenv("AUTHENTICHECK_MODEL_VERSION", DEFAULT_MODEL_VERSION)
+MODEL_BUNDLE = get_inference_bundle()
+MODEL_VERSION = os.getenv(
+    "AUTHENTICHECK_MODEL_VERSION",
+    "v5" if MODEL_BUNDLE == DEFAULT_INFERENCE_BUNDLE.resolve() else DEFAULT_MODEL_VERSION,
+)
 
 
 class ReviewRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     id: str = Field(min_length=1, max_length=200)
-    text: str = Field(min_length=1, max_length=2000)
+    text: str = Field(max_length=2000)
     rating: int = Field(ge=1, le=5)
     hasImage: bool = False
     imageUrls: list[HttpUrl] = Field(default_factory=list, max_length=5)
@@ -66,8 +70,6 @@ class ReviewRequest(BaseModel):
     @classmethod
     def clean_review_text(cls, value: str) -> str:
         cleaned = " ".join(value.split())
-        if not cleaned:
-            raise ValueError("Review text cannot be blank.")
         return cleaned
 
 
@@ -87,14 +89,12 @@ class AnalyzeRequest(BaseModel):
 
 @lru_cache(maxsize=1)
 def _pipeline():
-    from model_contract import get_inference_bundle
     from stage2.online_inference import OnlineInference
 
-    bundle = get_inference_bundle()
     return OnlineInference(
-        roberta_model=bundle / "dost_roberta",
-        xgb_path=bundle / "xgboost_meta_classifier.json",
-        absa_dir=bundle / "absa_model",
+        roberta_model=MODEL_BUNDLE / "dost_roberta",
+        xgb_path=MODEL_BUNDLE / "xgboost_meta_classifier.json",
+        absa_dir=MODEL_BUNDLE / "absa_model",
     )
 
 

@@ -8,13 +8,15 @@ sys.path.insert(0, str(ROOT))
 
 
 def main():
+    from model_contract import get_inference_bundle
+
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--bundle', required=True)
+    p.add_argument('--bundle', type=Path, default=get_inference_bundle(), help='Model directory; defaults to the v5 bundle')
     p.add_argument('--port', type=int, default=8000)
     p.add_argument('--check', action='store_true')
     p.add_argument('--gpu-memory-gb', type=float)
     args = p.parse_args()
-    bundle = Path(args.bundle).resolve()
+    bundle = args.bundle.resolve()
     os.environ['AUTHENTICHECK_MODEL_BUNDLE'] = str(bundle)
     from gpu_memory import configure_gpu_memory
     configure_gpu_memory(args.gpu_memory_gb)

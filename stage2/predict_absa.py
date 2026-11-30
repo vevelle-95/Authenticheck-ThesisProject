@@ -7,10 +7,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import pandas as pd
-import torch
 from transformers import AutoTokenizer
 from stage2 import absa_model
-from model_contract import map_quality
+from stage2.absa_loading import load_absa_model
+from model_contract import SENTIMENT_TARGET_POLICY, map_quality
+from model_device import get_device
 
 
 def main():
@@ -21,6 +22,9 @@ def main():
     parser.add_argument("--threshold", type=float, default=None, help="Diagnostic override; default is saved validation-selected threshold")
     parser.add_argument("--authentic-only", action="store_true", help="Filter using predicted label/label_stage1; never use ground truth as an online gate")
     args = parser.parse_args()
+    path = Path(args.output)
+    if path.exists():
+        raise FileExistsError(f"Use a fresh prediction output: {path}")
     frame = pd.read_csv(args.data, keep_default_na=False)
     text_col = "review_text" if "review_text" in frame else "text"
     if text_col not in frame or frame[text_col].astype(str).str.strip().eq("").any():
@@ -32,8 +36,8 @@ def main():
         frame = frame[frame[label_col].map(map_quality).eq(0)]
     if frame.empty:
         raise ValueError("No Authentic reviews remain")
-    model = absa_model.ABSAHeadModel.from_pretrained(args.model_dir)
-    model.to("cuda" if torch.cuda.is_available() else "cpu")
+    model = load_absa_model(args.model_dir)
+    model.to(get_device())
     tokenizer = AutoTokenizer.from_pretrained(model.tokenizer_dir, local_files_only=True)
     results = model.predict(
         frame[text_col].astype(str).tolist(), tokenizer,
@@ -42,8 +46,8 @@ def main():
     output = [{
         "review_id": row.get("review_id", ""), "product_id": row.get("product_id", ""),
         "text": row[text_col], "aspectSentiment": aspects,
+        "sentiment_target_policy": SENTIMENT_TARGET_POLICY,
     } for row, aspects in zip(frame.to_dict("records"), results)]
-    path = Path(args.output)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(output, ensure_ascii=False, indent=2), encoding="utf-8")
 

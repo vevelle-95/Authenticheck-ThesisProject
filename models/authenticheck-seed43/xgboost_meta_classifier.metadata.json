@@ -1,0 +1,4575 @@
+{
+  "augmentation_usage": {
+    "approved_rows": 0,
+    "unreviewed_rows": 0
+  },
+  "input_version": "product-context-six-features-v5-text-target",
+  "dataset_sha256": "8889ed90fe3cb3927c3cb17b0d47015453e04a954f79a3748d46c095c93e1a67",
+  "seed": 43,
+  "original_cohort_sha256": "8889ed90fe3cb3927c3cb17b0d47015453e04a954f79a3748d46c095c93e1a67",
+  "training_media": {
+    "mode": "live_urls",
+    "libraries": {
+      "pillow": "12.3.0",
+      "torch": "2.11.0+cu128",
+      "sentence-transformers": "6.1.0",
+      "transformers": "5.17.0"
+    },
+    "manifest_sha256": null,
+    "preprocessing": "pillow-rgb-clip-v1",
+    "image_revision": null,
+    "text_revision": null
+  },
+  "split_assignment_sha256": "814c20f117089a58a831501ec743ccdbc8fec870f8baf73f483c348534ee7ebc",
+  "class_order": [
+    "authentic",
+    "deceptive",
+    "liv",
+    "irrelevant"
+  ],
+  "feature_columns": [
+    "dim1_prob_auth",
+    "dim2_prob_dec",
+    "dim3_prob_liv",
+    "dim4_prob_irr",
+    "dim5_clip_sim",
+    "dim6_star_rating"
+  ],
+  "quality_weighting": "uniform",
+  "xgboost_sample_weighting": "uniform",
+  "source_weight_summary": null,
+  "settings": {
+    "n_estimators": 100,
+    "max_depth": 4,
+    "learning_rate": 0.1
+  },
+  "validation_metrics": {
+    "count": 240,
+    "accuracy": 0.7833333333333333,
+    "macro_precision": 0.48600323624595465,
+    "macro_recall": 0.39151296111665,
+    "macro_f1": 0.4186329497469619,
+    "support": [
+      177,
+      4,
+      51,
+      8
+    ],
+    "confusion_matrix": [
+      [
+        167,
+        0,
+        9,
+        1
+      ],
+      [
+        2,
+        0,
+        2,
+        0
+      ],
+      [
+        31,
+        0,
+        19,
+        1
+      ],
+      [
+        6,
+        0,
+        0,
+        2
+      ]
+    ]
+  },
+  "validation_trials": [
+    {
+      "settings": {
+        "n_estimators": 100,
+        "max_depth": 2,
+        "learning_rate": 0.05
+      },
+      "metrics": {
+        "count": 240,
+        "accuracy": 0.7875,
+        "macro_precision": 0.6299748638458316,
+        "macro_recall": 0.3526192256563643,
+        "macro_f1": 0.3834187083265729,
+        "support": [
+          177,
+          4,
+          51,
+          8
+        ],
+        "confusion_matrix": [
+          [
+            172,
+            0,
+            5,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0
+          ],
+          [
+            35,
+            0,
+            16,
+            0
+          ],
+          [
+            6,
+            0,
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "settings": {
+        "n_estimators": 100,
+        "max_depth": 2,
+        "learning_rate": 0.1
+      },
+      "metrics": {
+        "count": 240,
+        "accuracy": 0.7875,
+        "macro_precision": 0.619766355140187,
+        "macro_recall": 0.3561087570621469,
+        "macro_f1": 0.3860677375450562,
+        "support": [
+          177,
+          4,
+          51,
+          8
+        ],
+        "confusion_matrix": [
+          [
+            171,
+            0,
+            6,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            0
+          ],
+          [
+            34,
+            0,
+            17,
+            0
+          ],
+          [
+            6,
+            0,
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "settings": {
+        "n_estimators": 100,
+        "max_depth": 4,
+        "learning_rate": 0.05
+      },
+      "metrics": {
+        "count": 240,
+        "accuracy": 0.775,
+        "macro_precision": 0.6039244186046512,
+        "macro_recall": 0.3448924061149884,
+        "macro_f1": 0.3723922902494331,
+        "support": [
+          177,
+          4,
+          51,
+          8
+        ],
+        "confusion_matrix": [
+          [
+            170,
+            0,
+            7,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            0
+          ],
+          [
+            36,
+            0,
+            15,
+            0
+          ],
+          [
+            6,
+            0,
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "settings": {
+        "n_estimators": 100,
+        "max_depth": 4,
+        "learning_rate": 0.1
+      },
+      "metrics": {
+        "count": 240,
+        "accuracy": 0.7833333333333333,
+        "macro_precision": 0.48600323624595465,
+        "macro_recall": 0.39151296111665,
+        "macro_f1": 0.4186329497469619,
+        "support": [
+          177,
+          4,
+          51,
+          8
+        ],
+        "confusion_matrix": [
+          [
+            167,
+            0,
+            9,
+            1
+          ],
+          [
+            2,
+            0,
+            2,
+            0
+          ],
+          [
+            31,
+            0,
+            19,
+            1
+          ],
+          [
+            6,
+            0,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    {
+      "settings": {
+        "n_estimators": 100,
+        "max_depth": 6,
+        "learning_rate": 0.05
+      },
+      "metrics": {
+        "count": 240,
+        "accuracy": 0.7583333333333333,
+        "macro_precision": 0.5769293924466339,
+        "macro_recall": 0.3392426886008641,
+        "macro_f1": 0.36377583979328165,
+        "support": [
+          177,
+          4,
+          51,
+          8
+        ],
+        "confusion_matrix": [
+          [
+            166,
+            0,
+            11,
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            0
+          ],
+          [
+            36,
+            0,
+            15,
+            0
+          ],
+          [
+            6,
+            0,
+            1,
+            1
+          ]
+        ]
+      }
+    },
+    {
+      "settings": {
+        "n_estimators": 100,
+        "max_depth": 6,
+        "learning_rate": 0.1
+      },
+      "metrics": {
+        "count": 240,
+        "accuracy": 0.7458333333333333,
+        "macro_precision": 0.4194971537001897,
+        "macro_recall": 0.3648429710867398,
+        "macro_f1": 0.3809849167540737,
+        "support": [
+          177,
+          4,
+          51,
+          8
+        ],
+        "confusion_matrix": [
+          [
+            162,
+            0,
+            14,
+            1
+          ],
+          [
+            2,
+            0,
+            2,
+            0
+          ],
+          [
+            34,
+            0,
+            15,
+            2
+          ],
+          [
+            6,
+            0,
+            0,
+            2
+          ]
+        ]
+      }
+    }
+  ],
+  "fit_review_ids": [
+    "review_00001",
+    "review_00002",
+    "review_00003",
+    "review_00004",
+    "review_00005",
+    "review_00006",
+    "review_00007",
+    "review_00008",
+    "review_00009",
+    "review_00010",
+    "review_00011",
+    "review_00012",
+    "review_00013",
+    "review_00014",
+    "review_00015",
+    "review_00016",
+    "review_00017",
+    "review_00018",
+    "review_00019",
+    "review_00020",
+    "review_00021",
+    "review_00022",
+    "review_00023",
+    "review_00024",
+    "review_00025",
+    "review_00026",
+    "review_00027",
+    "review_00028",
+    "review_00029",
+    "review_00030",
+    "review_00031",
+    "review_00032",
+    "review_00033",
+    "review_00034",
+    "review_00035",
+    "review_00036",
+    "review_00037",
+    "review_00038",
+    "review_00039",
+    "review_00040",
+    "review_00041",
+    "review_00042",
+    "review_00043",
+    "review_00044",
+    "review_00045",
+    "review_00046",
+    "review_00047",
+    "review_00048",
+    "review_00049",
+    "review_00050",
+    "review_00051",
+    "review_00052",
+    "review_00053",
+    "review_00054",
+    "review_00055",
+    "review_00056",
+    "review_00057",
+    "review_00058",
+    "review_00059",
+    "review_00060",
+    "review_00061",
+    "review_00062",
+    "review_00063",
+    "review_00064",
+    "review_00065",
+    "review_00066",
+    "review_00067",
+    "review_00068",
+    "review_00069",
+    "review_00070",
+    "review_00071",
+    "review_00072",
+    "review_00073",
+    "review_00074",
+    "review_00075",
+    "review_00076",
+    "review_00077",
+    "review_00078",
+    "review_00079",
+    "review_00080",
+    "review_00081",
+    "review_00082",
+    "review_00083",
+    "review_00084",
+    "review_00085",
+    "review_00086",
+    "review_00087",
+    "review_00088",
+    "review_00089",
+    "review_00090",
+    "review_00091",
+    "review_00092",
+    "review_00093",
+    "review_00094",
+    "review_00095",
+    "review_00096",
+    "review_00097",
+    "review_00098",
+    "review_00099",
+    "review_00100",
+    "review_00101",
+    "review_00102",
+    "review_00103",
+    "review_00104",
+    "review_00105",
+    "review_00106",
+    "review_00107",
+    "review_00108",
+    "review_00109",
+    "review_00110",
+    "review_00111",
+    "review_00112",
+    "review_00113",
+    "review_00114",
+    "review_00115",
+    "review_00116",
+    "review_00117",
+    "review_00118",
+    "review_00119",
+    "review_00120",
+    "review_00121",
+    "review_00122",
+    "review_00123",
+    "review_00124",
+    "review_00125",
+    "review_00126",
+    "review_00127",
+    "review_00128",
+    "review_00129",
+    "review_00130",
+    "review_00131",
+    "review_00132",
+    "review_00133",
+    "review_00134",
+    "review_00135",
+    "review_00136",
+    "review_00137",
+    "review_00138",
+    "review_00139",
+    "review_00140",
+    "review_00141",
+    "review_00142",
+    "review_00143",
+    "review_00144",
+    "review_00145",
+    "review_00146",
+    "review_00147",
+    "review_00148",
+    "review_00149",
+    "review_00150",
+    "review_00151",
+    "review_00152",
+    "review_00153",
+    "review_00154",
+    "review_00155",
+    "review_00156",
+    "review_00157",
+    "review_00158",
+    "review_00159",
+    "review_00160",
+    "review_00161",
+    "review_00162",
+    "review_00163",
+    "review_00164",
+    "review_00165",
+    "review_00166",
+    "review_00167",
+    "review_00168",
+    "review_00169",
+    "review_00170",
+    "review_00171",
+    "review_00172",
+    "review_00173",
+    "review_00174",
+    "review_00175",
+    "review_00176",
+    "review_00177",
+    "review_00358",
+    "review_00359",
+    "review_00360",
+    "review_00361",
+    "review_00362",
+    "review_00363",
+    "review_00364",
+    "review_00365",
+    "review_00366",
+    "review_00367",
+    "review_00368",
+    "review_00369",
+    "review_00370",
+    "review_00371",
+    "review_00372",
+    "review_00373",
+    "review_00374",
+    "review_00375",
+    "review_00376",
+    "review_00377",
+    "review_00378",
+    "review_00379",
+    "review_00380",
+    "review_00381",
+    "review_00382",
+    "review_00383",
+    "review_00384",
+    "review_00385",
+    "review_00386",
+    "review_00387",
+    "review_00388",
+    "review_00389",
+    "review_00390",
+    "review_00391",
+    "review_00392",
+    "review_00393",
+    "review_00394",
+    "review_00395",
+    "review_00396",
+    "review_00397",
+    "review_00398",
+    "review_00399",
+    "review_00400",
+    "review_00401",
+    "review_00402",
+    "review_00403",
+    "review_00404",
+    "review_00405",
+    "review_00406",
+    "review_00407",
+    "review_00408",
+    "review_00409",
+    "review_00410",
+    "review_00411",
+    "review_00412",
+    "review_00413",
+    "review_00414",
+    "review_00415",
+    "review_00416",
+    "review_00417",
+    "review_00418",
+    "review_00419",
+    "review_00420",
+    "review_00421",
+    "review_00422",
+    "review_00423",
+    "review_00424",
+    "review_00425",
+    "review_00426",
+    "review_00427",
+    "review_00428",
+    "review_00429",
+    "review_00430",
+    "review_00431",
+    "review_00432",
+    "review_00433",
+    "review_00434",
+    "review_00435",
+    "review_00436",
+    "review_00437",
+    "review_00438",
+    "review_00439",
+    "review_00440",
+    "review_00441",
+    "review_00442",
+    "review_00443",
+    "review_00444",
+    "review_00445",
+    "review_00446",
+    "review_00447",
+    "review_00448",
+    "review_00449",
+    "review_00450",
+    "review_00451",
+    "review_00452",
+    "review_00453",
+    "review_00454",
+    "review_00455",
+    "review_00456",
+    "review_00457",
+    "review_00458",
+    "review_00459",
+    "review_00460",
+    "review_00461",
+    "review_00462",
+    "review_00463",
+    "review_00464",
+    "review_00465",
+    "review_00466",
+    "review_00467",
+    "review_00468",
+    "review_00469",
+    "review_00470",
+    "review_00471",
+    "review_00472",
+    "review_00473",
+    "review_00474",
+    "review_00475",
+    "review_00476",
+    "review_00477",
+    "review_00538",
+    "review_00539",
+    "review_00540",
+    "review_00541",
+    "review_00542",
+    "review_00543",
+    "review_00544",
+    "review_00545",
+    "review_00546",
+    "review_00547",
+    "review_00548",
+    "review_00549",
+    "review_00550",
+    "review_00551",
+    "review_00552",
+    "review_00553",
+    "review_00554",
+    "review_00555",
+    "review_00556",
+    "review_00557",
+    "review_00558",
+    "review_00559",
+    "review_00560",
+    "review_00561",
+    "review_00562",
+    "review_00563",
+    "review_00564",
+    "review_00565",
+    "review_00566",
+    "review_00567",
+    "review_00568",
+    "review_00569",
+    "review_00570",
+    "review_00571",
+    "review_00572",
+    "review_00573",
+    "review_00574",
+    "review_00575",
+    "review_00576",
+    "review_00577",
+    "review_00578",
+    "review_00579",
+    "review_00580",
+    "review_00581",
+    "review_00582",
+    "review_00583",
+    "review_00584",
+    "review_00585",
+    "review_00586",
+    "review_00587",
+    "review_00588",
+    "review_00589",
+    "review_00590",
+    "review_00591",
+    "review_00592",
+    "review_00593",
+    "review_00594",
+    "review_00595",
+    "review_00596",
+    "review_00597",
+    "review_00598",
+    "review_00599",
+    "review_00600",
+    "review_00601",
+    "review_00602",
+    "review_00603",
+    "review_00604",
+    "review_00605",
+    "review_00606",
+    "review_00607",
+    "review_00608",
+    "review_00609",
+    "review_00610",
+    "review_00611",
+    "review_00612",
+    "review_00613",
+    "review_00614",
+    "review_00615",
+    "review_00616",
+    "review_00617",
+    "review_00618",
+    "review_00619",
+    "review_00620",
+    "review_00621",
+    "review_00622",
+    "review_00623",
+    "review_00624",
+    "review_00625",
+    "review_00626",
+    "review_00627",
+    "review_00628",
+    "review_00629",
+    "review_00630",
+    "review_00631",
+    "review_00632",
+    "review_00633",
+    "review_00634",
+    "review_00635",
+    "review_00636",
+    "review_00637",
+    "review_00638",
+    "review_00639",
+    "review_00640",
+    "review_00641",
+    "review_00642",
+    "review_00643",
+    "review_00644",
+    "review_00645",
+    "review_00646",
+    "review_00647",
+    "review_00648",
+    "review_00649",
+    "review_00650",
+    "review_00651",
+    "review_00652",
+    "review_00653",
+    "review_00654",
+    "review_00655",
+    "review_00656",
+    "review_00657",
+    "review_00718",
+    "review_00719",
+    "review_00720",
+    "review_00721",
+    "review_00722",
+    "review_00723",
+    "review_00724",
+    "review_00725",
+    "review_00726",
+    "review_00727",
+    "review_00728",
+    "review_00729",
+    "review_00730",
+    "review_00731",
+    "review_00732",
+    "review_00733",
+    "review_00734",
+    "review_00735",
+    "review_00736",
+    "review_00737",
+    "review_00738",
+    "review_00739",
+    "review_00740",
+    "review_00741",
+    "review_00742",
+    "review_00743",
+    "review_00744",
+    "review_00745",
+    "review_00746",
+    "review_00747",
+    "review_00748",
+    "review_00749",
+    "review_00750",
+    "review_00751",
+    "review_00752",
+    "review_00753",
+    "review_00754",
+    "review_00755",
+    "review_00756",
+    "review_00757",
+    "review_00758",
+    "review_00759",
+    "review_00760",
+    "review_00761",
+    "review_00762",
+    "review_00763",
+    "review_00764",
+    "review_00765",
+    "review_00766",
+    "review_00767",
+    "review_00768",
+    "review_00769",
+    "review_00770",
+    "review_00771",
+    "review_00772",
+    "review_00773",
+    "review_00774",
+    "review_00775",
+    "review_00776",
+    "review_00777",
+    "review_00778",
+    "review_00779",
+    "review_00780",
+    "review_00781",
+    "review_00782",
+    "review_00783",
+    "review_00784",
+    "review_00785",
+    "review_00786",
+    "review_00787",
+    "review_00788",
+    "review_00789",
+    "review_00790",
+    "review_00791",
+    "review_00792",
+    "review_00793",
+    "review_00794",
+    "review_00795",
+    "review_00796",
+    "review_00797",
+    "review_00798",
+    "review_00799",
+    "review_00800",
+    "review_00801",
+    "review_00802",
+    "review_00803",
+    "review_00804",
+    "review_00805",
+    "review_00806",
+    "review_00807",
+    "review_00808",
+    "review_00809",
+    "review_00810",
+    "review_00811",
+    "review_00812",
+    "review_00813",
+    "review_00814",
+    "review_00815",
+    "review_00816",
+    "review_00817",
+    "review_00818",
+    "review_00819",
+    "review_00820",
+    "review_00821",
+    "review_00822",
+    "review_00823",
+    "review_00824",
+    "review_00825",
+    "review_00826",
+    "review_00827",
+    "review_00828",
+    "review_00829",
+    "review_00830",
+    "review_00831",
+    "review_00832",
+    "review_00833",
+    "review_00954",
+    "review_00955",
+    "review_00956",
+    "review_00957",
+    "review_00958",
+    "review_00959",
+    "review_00960",
+    "review_00961",
+    "review_00962",
+    "review_00963",
+    "review_00964",
+    "review_00965",
+    "review_00966",
+    "review_00967",
+    "review_00968",
+    "review_00969",
+    "review_00970",
+    "review_00971",
+    "review_00972",
+    "review_00973",
+    "review_00974",
+    "review_00975",
+    "review_00976",
+    "review_00977",
+    "review_00978",
+    "review_00979",
+    "review_00980",
+    "review_00981",
+    "review_00982",
+    "review_00983",
+    "review_00984",
+    "review_00985",
+    "review_00986",
+    "review_00987",
+    "review_00988",
+    "review_00989",
+    "review_00990",
+    "review_00991",
+    "review_00992",
+    "review_00993",
+    "review_00994",
+    "review_00995",
+    "review_00996",
+    "review_00997",
+    "review_00998",
+    "review_00999",
+    "review_01000",
+    "review_01001",
+    "review_01002",
+    "review_01003",
+    "review_01004",
+    "review_01005",
+    "review_01006",
+    "review_01007",
+    "review_01008",
+    "review_01009",
+    "review_01010",
+    "review_01011",
+    "review_01012",
+    "review_01013",
+    "review_01014",
+    "review_01015",
+    "review_01016",
+    "review_01017",
+    "review_01018",
+    "review_01019",
+    "review_01020",
+    "review_01021",
+    "review_01022",
+    "review_01023",
+    "review_01024",
+    "review_01025",
+    "review_01026",
+    "review_01027",
+    "review_01028",
+    "review_01029",
+    "review_01030",
+    "review_01031",
+    "review_01032",
+    "review_01033",
+    "review_01034",
+    "review_01035",
+    "review_01036",
+    "review_01037",
+    "review_01038",
+    "review_01039",
+    "review_01040",
+    "review_01041",
+    "review_01042",
+    "review_01043",
+    "review_01044",
+    "review_01045",
+    "review_01046",
+    "review_01047",
+    "review_01048",
+    "review_01049",
+    "review_01050",
+    "review_01051",
+    "review_01052",
+    "review_01053",
+    "review_01054",
+    "review_01055",
+    "review_01056",
+    "review_01057",
+    "review_01058",
+    "review_01059",
+    "review_01060",
+    "review_01061",
+    "review_01062",
+    "review_01063",
+    "review_01064",
+    "review_01065",
+    "review_01066",
+    "review_01067",
+    "review_01068",
+    "review_01069",
+    "review_01070",
+    "review_01071",
+    "review_01072",
+    "review_01073",
+    "review_01074",
+    "review_01075",
+    "review_01076",
+    "review_01077",
+    "review_01078",
+    "review_01079",
+    "review_01080",
+    "review_01081",
+    "review_01082",
+    "review_01083",
+    "review_01084",
+    "review_01085",
+    "review_01086",
+    "review_01087",
+    "review_01088",
+    "review_01089",
+    "review_01090",
+    "review_01091",
+    "review_01092",
+    "review_01093",
+    "review_01094",
+    "review_01095",
+    "review_01096",
+    "review_01097",
+    "review_01098",
+    "review_01099",
+    "review_01100",
+    "review_01101",
+    "review_01102",
+    "review_01103",
+    "review_01104",
+    "review_01105",
+    "review_01106",
+    "review_01107",
+    "review_01108",
+    "review_01109",
+    "review_01110",
+    "review_01111",
+    "review_01112",
+    "review_01113",
+    "review_01114",
+    "review_01115",
+    "review_01116",
+    "review_01117",
+    "review_01118",
+    "review_01119",
+    "review_01120",
+    "review_01121",
+    "review_01122",
+    "review_01173",
+    "review_01174",
+    "review_01175",
+    "review_01176",
+    "review_01177",
+    "review_01178",
+    "review_01179",
+    "review_01180",
+    "review_01181",
+    "review_01182",
+    "review_01183",
+    "review_01184",
+    "review_01185",
+    "review_01186",
+    "review_01187",
+    "review_01188",
+    "review_01189",
+    "review_01190",
+    "review_01191",
+    "review_01192",
+    "review_01193",
+    "review_01194",
+    "review_01195",
+    "review_01196",
+    "review_01197",
+    "review_01198",
+    "review_01199",
+    "review_01200",
+    "review_01201",
+    "review_01202",
+    "review_01203",
+    "review_01204",
+    "review_01205",
+    "review_01206",
+    "review_01207",
+    "review_01208",
+    "review_01209",
+    "review_01210",
+    "review_01211",
+    "review_01212",
+    "review_01213",
+    "review_01214",
+    "review_01215",
+    "review_01216",
+    "review_01217",
+    "review_01218",
+    "review_01219",
+    "review_01220",
+    "review_01221",
+    "review_01222",
+    "review_01223",
+    "review_01224",
+    "review_01225",
+    "review_01226",
+    "review_01227",
+    "review_01228",
+    "review_01229",
+    "review_01230",
+    "review_01231",
+    "review_01232",
+    "review_01233",
+    "review_01234",
+    "review_01235",
+    "review_01236",
+    "review_01237",
+    "review_01238",
+    "review_01239",
+    "review_01240",
+    "review_01241",
+    "review_01242",
+    "review_01243",
+    "review_01244",
+    "review_01245",
+    "review_01246",
+    "review_01247",
+    "review_01248",
+    "review_01249",
+    "review_01250",
+    "review_01251",
+    "review_01252",
+    "review_01253",
+    "review_01254",
+    "review_01255",
+    "review_01256",
+    "review_01257",
+    "review_01258",
+    "review_01259",
+    "review_01260",
+    "review_01261",
+    "review_01262",
+    "review_01263",
+    "review_01264",
+    "review_01265",
+    "review_01266",
+    "review_01267",
+    "review_01268",
+    "review_01269",
+    "review_01270",
+    "review_01271",
+    "review_01272",
+    "review_01273",
+    "review_01274",
+    "review_01275",
+    "review_01276",
+    "review_01277",
+    "review_01278",
+    "review_01279",
+    "review_01280",
+    "review_01281",
+    "review_01282",
+    "review_01283",
+    "review_01284",
+    "review_01285",
+    "review_01286",
+    "review_01287",
+    "review_01288",
+    "review_01289",
+    "review_01290",
+    "review_01291",
+    "review_01292",
+    "review_01293",
+    "review_01294",
+    "review_01295",
+    "review_01296",
+    "review_01297",
+    "review_01298",
+    "review_01299",
+    "review_01300",
+    "review_01301",
+    "review_01302",
+    "review_01303",
+    "review_01304",
+    "review_01305",
+    "review_01306",
+    "review_01307",
+    "review_01308",
+    "review_01309",
+    "review_01310",
+    "review_01311",
+    "review_01312",
+    "review_01313",
+    "review_01314",
+    "review_01315",
+    "review_01316",
+    "review_01317",
+    "review_01318",
+    "review_01319",
+    "review_01320",
+    "review_01321",
+    "review_01322",
+    "review_01323",
+    "review_01324",
+    "review_01325",
+    "review_01326",
+    "review_01327",
+    "review_01328",
+    "review_01329",
+    "review_01330",
+    "review_01331",
+    "review_01332",
+    "review_01333",
+    "review_01334",
+    "review_01335",
+    "review_01336",
+    "review_01337",
+    "review_01338",
+    "review_01339",
+    "review_01340",
+    "review_01341",
+    "review_01342",
+    "review_01343",
+    "review_01344",
+    "review_01345",
+    "review_01346",
+    "review_01347",
+    "review_01348",
+    "review_01349",
+    "review_01350",
+    "review_01351",
+    "review_01352",
+    "review_01353",
+    "review_01354",
+    "review_01355",
+    "review_01356",
+    "review_01357",
+    "review_01358",
+    "review_01359",
+    "review_01360",
+    "review_01361",
+    "review_01362",
+    "review_01363",
+    "review_01364",
+    "review_01365",
+    "review_01366",
+    "review_01367",
+    "review_01368",
+    "review_01369",
+    "review_01370",
+    "review_01371",
+    "review_01372",
+    "review_01373",
+    "review_01374",
+    "review_01375",
+    "review_01376",
+    "review_01377",
+    "review_01378",
+    "review_01379",
+    "review_01380",
+    "review_01381",
+    "review_01382",
+    "review_01383",
+    "review_01384",
+    "review_01385",
+    "review_01386",
+    "review_01387",
+    "review_01388",
+    "review_01389",
+    "review_01390",
+    "review_01391",
+    "review_01392",
+    "review_01393",
+    "review_01394",
+    "review_01395",
+    "review_01396",
+    "review_01397",
+    "review_01398",
+    "review_01399",
+    "review_01400",
+    "review_01401",
+    "review_01402",
+    "review_01403",
+    "review_01404",
+    "review_01405",
+    "review_01406",
+    "review_01407",
+    "review_01408",
+    "review_01409",
+    "review_01410",
+    "review_01411",
+    "review_01412",
+    "review_01413",
+    "review_01414",
+    "review_01415",
+    "review_01416",
+    "review_01417",
+    "review_01418",
+    "review_01419",
+    "review_01420",
+    "review_01421",
+    "review_01422",
+    "review_01423",
+    "review_01424",
+    "review_01425",
+    "review_01426",
+    "review_01427",
+    "review_01428",
+    "review_01429",
+    "review_01430",
+    "review_01431",
+    "review_01432",
+    "review_01433",
+    "review_01434",
+    "review_01435",
+    "review_01436",
+    "review_01437",
+    "review_01438",
+    "review_01439",
+    "review_01440",
+    "review_01441",
+    "review_01442",
+    "review_01443",
+    "review_01444",
+    "review_01445",
+    "review_01446",
+    "review_01447",
+    "review_01448",
+    "review_01449",
+    "review_01450",
+    "review_01451",
+    "review_01452",
+    "review_01453",
+    "review_01454",
+    "review_01455",
+    "review_01456",
+    "review_01457",
+    "review_01458",
+    "review_01459",
+    "review_01460",
+    "review_01461",
+    "review_01462",
+    "review_01463",
+    "review_01464",
+    "review_01465",
+    "review_01466",
+    "review_01467",
+    "review_01468",
+    "review_01469",
+    "review_01470",
+    "review_01471",
+    "review_01472",
+    "review_01473",
+    "review_01474",
+    "review_01475",
+    "review_01476",
+    "review_01477",
+    "review_01478",
+    "review_01479",
+    "review_01480",
+    "review_01481",
+    "review_01482",
+    "review_01483",
+    "review_01484",
+    "review_01485",
+    "review_01486",
+    "review_01487",
+    "review_01488",
+    "review_01489",
+    "review_01490",
+    "review_01491",
+    "review_01492",
+    "review_01493",
+    "review_01494",
+    "review_01495",
+    "review_01496",
+    "review_01497",
+    "review_01498",
+    "review_01499",
+    "review_01500",
+    "review_01501",
+    "review_01502",
+    "review_01503",
+    "review_01504",
+    "review_01505",
+    "review_01506",
+    "review_01507",
+    "review_01508",
+    "review_01509",
+    "review_01510",
+    "review_01511",
+    "review_01512",
+    "review_01513",
+    "review_01514",
+    "review_01515",
+    "review_01516",
+    "review_01517",
+    "review_01518",
+    "review_01519",
+    "review_01520",
+    "review_01521",
+    "review_01522",
+    "review_01523",
+    "review_01524",
+    "review_01525",
+    "review_01526",
+    "review_01527",
+    "review_01528",
+    "review_01529",
+    "review_01530",
+    "review_01531",
+    "review_01532",
+    "review_01533",
+    "review_01534",
+    "review_01535",
+    "review_01536",
+    "review_01537",
+    "review_01538",
+    "review_01539",
+    "review_01540",
+    "review_01541",
+    "review_01542",
+    "review_01543",
+    "review_01544",
+    "review_01545",
+    "review_01546",
+    "review_01547",
+    "review_01548",
+    "review_01549",
+    "review_01550",
+    "review_01551",
+    "review_01552",
+    "review_01553",
+    "review_01554",
+    "review_01555",
+    "review_01556"
+  ],
+  "validation_review_ids": [
+    "review_00178",
+    "review_00179",
+    "review_00180",
+    "review_00181",
+    "review_00182",
+    "review_00183",
+    "review_00184",
+    "review_00185",
+    "review_00186",
+    "review_00187",
+    "review_00188",
+    "review_00189",
+    "review_00190",
+    "review_00191",
+    "review_00192",
+    "review_00193",
+    "review_00194",
+    "review_00195",
+    "review_00196",
+    "review_00197",
+    "review_00198",
+    "review_00199",
+    "review_00200",
+    "review_00201",
+    "review_00202",
+    "review_00203",
+    "review_00204",
+    "review_00205",
+    "review_00206",
+    "review_00207",
+    "review_00208",
+    "review_00209",
+    "review_00210",
+    "review_00211",
+    "review_00212",
+    "review_00213",
+    "review_00214",
+    "review_00215",
+    "review_00216",
+    "review_00217",
+    "review_00218",
+    "review_00219",
+    "review_00220",
+    "review_00221",
+    "review_00222",
+    "review_00223",
+    "review_00224",
+    "review_00225",
+    "review_00226",
+    "review_00227",
+    "review_00228",
+    "review_00229",
+    "review_00230",
+    "review_00231",
+    "review_00232",
+    "review_00233",
+    "review_00234",
+    "review_00235",
+    "review_00236",
+    "review_00237",
+    "review_00238",
+    "review_00239",
+    "review_00240",
+    "review_00241",
+    "review_00242",
+    "review_00243",
+    "review_00244",
+    "review_00245",
+    "review_00246",
+    "review_00247",
+    "review_00248",
+    "review_00249",
+    "review_00250",
+    "review_00251",
+    "review_00252",
+    "review_00253",
+    "review_00254",
+    "review_00255",
+    "review_00256",
+    "review_00257",
+    "review_00258",
+    "review_00259",
+    "review_00260",
+    "review_00261",
+    "review_00262",
+    "review_00263",
+    "review_00264",
+    "review_00265",
+    "review_00266",
+    "review_00267",
+    "review_00268",
+    "review_00269",
+    "review_00270",
+    "review_00271",
+    "review_00272",
+    "review_00273",
+    "review_00274",
+    "review_00275",
+    "review_00276",
+    "review_00277",
+    "review_00278",
+    "review_00279",
+    "review_00280",
+    "review_00281",
+    "review_00282",
+    "review_00283",
+    "review_00284",
+    "review_00285",
+    "review_00286",
+    "review_00287",
+    "review_00288",
+    "review_00289",
+    "review_00290",
+    "review_00291",
+    "review_00292",
+    "review_00293",
+    "review_00294",
+    "review_00295",
+    "review_00296",
+    "review_00297",
+    "review_00298",
+    "review_00299",
+    "review_00300",
+    "review_00301",
+    "review_00302",
+    "review_00303",
+    "review_00304",
+    "review_00305",
+    "review_00306",
+    "review_00307",
+    "review_00308",
+    "review_00309",
+    "review_00310",
+    "review_00311",
+    "review_00312",
+    "review_00313",
+    "review_00314",
+    "review_00315",
+    "review_00316",
+    "review_00317",
+    "review_00318",
+    "review_00319",
+    "review_00320",
+    "review_00321",
+    "review_00322",
+    "review_00323",
+    "review_00324",
+    "review_00325",
+    "review_00326",
+    "review_00327",
+    "review_00328",
+    "review_00329",
+    "review_00330",
+    "review_00331",
+    "review_00332",
+    "review_00333",
+    "review_00334",
+    "review_00335",
+    "review_00336",
+    "review_00337",
+    "review_00338",
+    "review_00339",
+    "review_00340",
+    "review_00341",
+    "review_00342",
+    "review_00343",
+    "review_00344",
+    "review_00345",
+    "review_00346",
+    "review_00347",
+    "review_00348",
+    "review_00349",
+    "review_00350",
+    "review_00351",
+    "review_00352",
+    "review_00353",
+    "review_00354",
+    "review_00355",
+    "review_00356",
+    "review_00357",
+    "review_00894",
+    "review_00895",
+    "review_00896",
+    "review_00897",
+    "review_00898",
+    "review_00899",
+    "review_00900",
+    "review_00901",
+    "review_00902",
+    "review_00903",
+    "review_00904",
+    "review_00905",
+    "review_00906",
+    "review_00907",
+    "review_00908",
+    "review_00909",
+    "review_00910",
+    "review_00911",
+    "review_00912",
+    "review_00913",
+    "review_00914",
+    "review_00915",
+    "review_00916",
+    "review_00917",
+    "review_00918",
+    "review_00919",
+    "review_00920",
+    "review_00921",
+    "review_00922",
+    "review_00923",
+    "review_00924",
+    "review_00925",
+    "review_00926",
+    "review_00927",
+    "review_00928",
+    "review_00929",
+    "review_00930",
+    "review_00931",
+    "review_00932",
+    "review_00933",
+    "review_00934",
+    "review_00935",
+    "review_00936",
+    "review_00937",
+    "review_00938",
+    "review_00939",
+    "review_00940",
+    "review_00941",
+    "review_00942",
+    "review_00943",
+    "review_00944",
+    "review_00945",
+    "review_00946",
+    "review_00947",
+    "review_00948",
+    "review_00949",
+    "review_00950",
+    "review_00951",
+    "review_00952",
+    "review_00953"
+  ],
+  "validation_predictions": [
+    {
+      "review_id": "review_00178",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7023235559463501,
+        0.00202560075558722,
+        0.29254698753356934,
+        0.0031038718298077583
+      ]
+    },
+    {
+      "review_id": "review_00179",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8084680438041687,
+        0.004677079617977142,
+        0.17783011496067047,
+        0.009024782106280327
+      ]
+    },
+    {
+      "review_id": "review_00180",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.773472785949707,
+        0.019683051854372025,
+        0.19142194092273712,
+        0.015422229655086994
+      ]
+    },
+    {
+      "review_id": "review_00181",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6150256395339966,
+        0.015257767401635647,
+        0.30155235528945923,
+        0.06816425919532776
+      ]
+    },
+    {
+      "review_id": "review_00182",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7507926821708679,
+        0.019398421049118042,
+        0.2104141116142273,
+        0.019394831731915474
+      ]
+    },
+    {
+      "review_id": "review_00183",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7793875336647034,
+        0.004085262306034565,
+        0.20554383099079132,
+        0.010983413085341454
+      ]
+    },
+    {
+      "review_id": "review_00184",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6753187775611877,
+        0.01873827911913395,
+        0.16908343136310577,
+        0.13685952126979828
+      ]
+    },
+    {
+      "review_id": "review_00185",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5149039626121521,
+        0.0017528750468045473,
+        0.48047763109207153,
+        0.0028655261266976595
+      ]
+    },
+    {
+      "review_id": "review_00186",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.4824051558971405,
+        0.04878288879990578,
+        0.4626390337944031,
+        0.006172963418066502
+      ]
+    },
+    {
+      "review_id": "review_00187",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7961169481277466,
+        0.002812058897688985,
+        0.19421406090259552,
+        0.006856901571154594
+      ]
+    },
+    {
+      "review_id": "review_00188",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8578048944473267,
+        0.006708682980388403,
+        0.13093280792236328,
+        0.004553630016744137
+      ]
+    },
+    {
+      "review_id": "review_00189",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6149402856826782,
+        0.002020865213125944,
+        0.37902963161468506,
+        0.004009201191365719
+      ]
+    },
+    {
+      "review_id": "review_00190",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6454309225082397,
+        0.011516456492245197,
+        0.3209177851676941,
+        0.02213483490049839
+      ]
+    },
+    {
+      "review_id": "review_00191",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "liv",
+      "probabilities": [
+        0.4686284065246582,
+        0.0031848319340497255,
+        0.5188740491867065,
+        0.009312711656093597
+      ]
+    },
+    {
+      "review_id": "review_00192",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8075028657913208,
+        0.009060807526111603,
+        0.16921506822109222,
+        0.014221222139894962
+      ]
+    },
+    {
+      "review_id": "review_00193",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.612243115901947,
+        0.01643713191151619,
+        0.3514743745326996,
+        0.01984540745615959
+      ]
+    },
+    {
+      "review_id": "review_00194",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "liv",
+      "probabilities": [
+        0.38357219099998474,
+        0.0026313725393265486,
+        0.6114278435707092,
+        0.0023686059284955263
+      ]
+    },
+    {
+      "review_id": "review_00195",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8007282018661499,
+        0.0035659228451550007,
+        0.1924852579832077,
+        0.003220581216737628
+      ]
+    },
+    {
+      "review_id": "review_00196",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7515891194343567,
+        0.008777808398008347,
+        0.2177278697490692,
+        0.02190522290766239
+      ]
+    },
+    {
+      "review_id": "review_00197",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "liv",
+      "probabilities": [
+        0.3941041827201843,
+        0.005641303490847349,
+        0.5945990085601807,
+        0.005655489396303892
+      ]
+    },
+    {
+      "review_id": "review_00198",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7655084729194641,
+        0.0023312957491725683,
+        0.21551430225372314,
+        0.0166458897292614
+      ]
+    },
+    {
+      "review_id": "review_00199",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "liv",
+      "probabilities": [
+        0.38158300518989563,
+        0.016987934708595276,
+        0.5650445818901062,
+        0.03638447821140289
+      ]
+    },
+    {
+      "review_id": "review_00200",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "liv",
+      "probabilities": [
+        0.3102090656757355,
+        0.0033533128444105387,
+        0.6818209886550903,
+        0.0046166181564331055
+      ]
+    },
+    {
+      "review_id": "review_00201",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6115800738334656,
+        0.00956752896308899,
+        0.3710016906261444,
+        0.007850675843656063
+      ]
+    },
+    {
+      "review_id": "review_00202",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.44377008080482483,
+        0.0188386719673872,
+        0.24916251003742218,
+        0.28822875022888184
+      ]
+    },
+    {
+      "review_id": "review_00203",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "liv",
+      "probabilities": [
+        0.30238625407218933,
+        0.01729457639157772,
+        0.6664045453071594,
+        0.013914630748331547
+      ]
+    },
+    {
+      "review_id": "review_00204",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "liv",
+      "probabilities": [
+        0.20384445786476135,
+        0.0017611159710213542,
+        0.7875646948814392,
+        0.006829799618571997
+      ]
+    },
+    {
+      "review_id": "review_00205",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.605039656162262,
+        0.0042825122363865376,
+        0.3311600685119629,
+        0.0595177561044693
+      ]
+    },
+    {
+      "review_id": "review_00206",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "irrelevant",
+      "probabilities": [
+        0.3257131278514862,
+        0.0507989376783371,
+        0.21599486470222473,
+        0.40749308466911316
+      ]
+    },
+    {
+      "review_id": "review_00207",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6117262840270996,
+        0.007050635758787394,
+        0.3599838614463806,
+        0.021239230409264565
+      ]
+    },
+    {
+      "review_id": "review_00208",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8551446199417114,
+        0.0035734884440898895,
+        0.12858253717422485,
+        0.01269935816526413
+      ]
+    },
+    {
+      "review_id": "review_00209",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.652346134185791,
+        0.0031540042255073786,
+        0.31204086542129517,
+        0.03245897963643074
+      ]
+    },
+    {
+      "review_id": "review_00210",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "liv",
+      "probabilities": [
+        0.16974420845508575,
+        0.0020380718633532524,
+        0.8206219673156738,
+        0.007595717441290617
+      ]
+    },
+    {
+      "review_id": "review_00211",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "liv",
+      "probabilities": [
+        0.4837615191936493,
+        0.008197639137506485,
+        0.4872579872608185,
+        0.020782912150025368
+      ]
+    },
+    {
+      "review_id": "review_00212",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.4766714870929718,
+        0.011241977103054523,
+        0.4701802432537079,
+        0.04190622642636299
+      ]
+    },
+    {
+      "review_id": "review_00213",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "liv",
+      "probabilities": [
+        0.476737380027771,
+        0.004687175154685974,
+        0.5033568739891052,
+        0.015218582935631275
+      ]
+    },
+    {
+      "review_id": "review_00214",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "liv",
+      "probabilities": [
+        0.45684027671813965,
+        0.019593076780438423,
+        0.46022137999534607,
+        0.0633452907204628
+      ]
+    },
+    {
+      "review_id": "review_00215",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5178433656692505,
+        0.0020612278021872044,
+        0.2208976149559021,
+        0.25919777154922485
+      ]
+    },
+    {
+      "review_id": "review_00216",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7685309052467346,
+        0.020719215273857117,
+        0.17293554544448853,
+        0.037814363837242126
+      ]
+    },
+    {
+      "review_id": "review_00217",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6311166286468506,
+        0.002914325101301074,
+        0.25159701704978943,
+        0.11437201499938965
+      ]
+    },
+    {
+      "review_id": "review_00218",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5876245498657227,
+        0.006481125485152006,
+        0.21346095204353333,
+        0.19243335723876953
+      ]
+    },
+    {
+      "review_id": "review_00219",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7123363614082336,
+        0.002165126148611307,
+        0.12055367976427078,
+        0.1649448424577713
+      ]
+    },
+    {
+      "review_id": "review_00220",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8018670082092285,
+        0.004532618448138237,
+        0.1507485806941986,
+        0.04285180941224098
+      ]
+    },
+    {
+      "review_id": "review_00221",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8652166128158569,
+        0.003919803537428379,
+        0.08194338530302048,
+        0.04892020300030708
+      ]
+    },
+    {
+      "review_id": "review_00222",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5671621561050415,
+        0.030938733369112015,
+        0.3211916983127594,
+        0.08070743829011917
+      ]
+    },
+    {
+      "review_id": "review_00223",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6127041578292847,
+        0.0017578658880665898,
+        0.32995444536209106,
+        0.05558355152606964
+      ]
+    },
+    {
+      "review_id": "review_00224",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6085816621780396,
+        0.0016133991302922368,
+        0.32457852363586426,
+        0.06522642821073532
+      ]
+    },
+    {
+      "review_id": "review_00225",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7169576287269592,
+        0.0011829439317807555,
+        0.23798102140426636,
+        0.04387842118740082
+      ]
+    },
+    {
+      "review_id": "review_00226",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.593125581741333,
+        0.006539630703628063,
+        0.3517742156982422,
+        0.04856058210134506
+      ]
+    },
+    {
+      "review_id": "review_00227",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "liv",
+      "probabilities": [
+        0.31814631819725037,
+        0.00531052378937602,
+        0.5270383358001709,
+        0.14950481057167053
+      ]
+    },
+    {
+      "review_id": "review_00228",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.612064778804779,
+        0.0019566104747354984,
+        0.3633687496185303,
+        0.02260989509522915
+      ]
+    },
+    {
+      "review_id": "review_00229",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7957322597503662,
+        0.005788782145828009,
+        0.13882990181446075,
+        0.05964908003807068
+      ]
+    },
+    {
+      "review_id": "review_00230",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.821532130241394,
+        0.016384512186050415,
+        0.12580423057079315,
+        0.036279115825891495
+      ]
+    },
+    {
+      "review_id": "review_00231",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "irrelevant",
+      "probabilities": [
+        0.33054718375205994,
+        0.052166227251291275,
+        0.20197248458862305,
+        0.41531410813331604
+      ]
+    },
+    {
+      "review_id": "review_00232",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6795622110366821,
+        0.0032733178231865168,
+        0.20901434123516083,
+        0.10815009474754333
+      ]
+    },
+    {
+      "review_id": "review_00233",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6623697876930237,
+        0.004129098262637854,
+        0.28031331300735474,
+        0.0531877838075161
+      ]
+    },
+    {
+      "review_id": "review_00234",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5904267430305481,
+        0.0056663015857338905,
+        0.2923528850078583,
+        0.11155412346124649
+      ]
+    },
+    {
+      "review_id": "review_00235",
+      "product_id": "prod_04",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5112535953521729,
+        0.03875808045268059,
+        0.21245229244232178,
+        0.2375359982252121
+      ]
+    },
+    {
+      "review_id": "review_00236",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6948153972625732,
+        0.007566806860268116,
+        0.2730875313282013,
+        0.024530265480279922
+      ]
+    },
+    {
+      "review_id": "review_00237",
+      "product_id": "prod_04",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5122958421707153,
+        0.004970773123204708,
+        0.1211388036608696,
+        0.3615945279598236
+      ]
+    },
+    {
+      "review_id": "review_00238",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.9368695616722107,
+        0.0009738942026160657,
+        0.05917085334658623,
+        0.0029857344925403595
+      ]
+    },
+    {
+      "review_id": "review_00239",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6435386538505554,
+        0.012181302532553673,
+        0.33437857031822205,
+        0.009901451878249645
+      ]
+    },
+    {
+      "review_id": "review_00240",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7122978568077087,
+        0.0037757116369903088,
+        0.27186262607574463,
+        0.012063815258443356
+      ]
+    },
+    {
+      "review_id": "review_00241",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.9089986085891724,
+        0.0035656795371323824,
+        0.08328254520893097,
+        0.004153168294578791
+      ]
+    },
+    {
+      "review_id": "review_00242",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8144422769546509,
+        0.004127045627683401,
+        0.177703857421875,
+        0.0037268400192260742
+      ]
+    },
+    {
+      "review_id": "review_00243",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7957369685173035,
+        0.012406413443386555,
+        0.18829624354839325,
+        0.0035603747237473726
+      ]
+    },
+    {
+      "review_id": "review_00244",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7916300296783447,
+        0.0012048862408846617,
+        0.16965432465076447,
+        0.03751078248023987
+      ]
+    },
+    {
+      "review_id": "review_00245",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6945174932479858,
+        0.0056843883357942104,
+        0.2914053201675415,
+        0.008392777293920517
+      ]
+    },
+    {
+      "review_id": "review_00246",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8898865580558777,
+        0.006737463176250458,
+        0.10169682651758194,
+        0.001679162960499525
+      ]
+    },
+    {
+      "review_id": "review_00247",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6530642509460449,
+        0.023465747013688087,
+        0.277645468711853,
+        0.045824527740478516
+      ]
+    },
+    {
+      "review_id": "review_00248",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5505818724632263,
+        0.0026619702111929655,
+        0.43176305294036865,
+        0.014993052929639816
+      ]
+    },
+    {
+      "review_id": "review_00249",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7410511374473572,
+        0.014762631617486477,
+        0.21885131299495697,
+        0.025334909558296204
+      ]
+    },
+    {
+      "review_id": "review_00250",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8721091747283936,
+        0.0026238057762384415,
+        0.12027246505022049,
+        0.004994572140276432
+      ]
+    },
+    {
+      "review_id": "review_00251",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "liv",
+      "probabilities": [
+        0.46751266717910767,
+        0.010939957574009895,
+        0.49231410026550293,
+        0.02923325076699257
+      ]
+    },
+    {
+      "review_id": "review_00252",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "liv",
+      "probabilities": [
+        0.36652541160583496,
+        0.005883423145860434,
+        0.6201186776161194,
+        0.007472547236829996
+      ]
+    },
+    {
+      "review_id": "review_00253",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7660452127456665,
+        0.00829408410936594,
+        0.21848195791244507,
+        0.007178753148764372
+      ]
+    },
+    {
+      "review_id": "review_00254",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5994548797607422,
+        0.003644596552476287,
+        0.27782386541366577,
+        0.11907663196325302
+      ]
+    },
+    {
+      "review_id": "review_00255",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "liv",
+      "probabilities": [
+        0.46829575300216675,
+        0.003007276216521859,
+        0.522021472454071,
+        0.006675548851490021
+      ]
+    },
+    {
+      "review_id": "review_00256",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7903062105178833,
+        0.004917841404676437,
+        0.20186540484428406,
+        0.0029105129651725292
+      ]
+    },
+    {
+      "review_id": "review_00257",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "liv",
+      "probabilities": [
+        0.325714647769928,
+        0.006876068655401468,
+        0.6599905490875244,
+        0.007418770808726549
+      ]
+    },
+    {
+      "review_id": "review_00258",
+      "product_id": "prod_05",
+      "ground_truth": "irrelevant",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7008230090141296,
+        0.05314810574054718,
+        0.24303211271762848,
+        0.0029968179296702147
+      ]
+    },
+    {
+      "review_id": "review_00259",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5648060441017151,
+        0.007422712631523609,
+        0.41103851795196533,
+        0.01673274300992489
+      ]
+    },
+    {
+      "review_id": "review_00260",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6678457856178284,
+        0.0030584868509322405,
+        0.3165624439716339,
+        0.01253326702862978
+      ]
+    },
+    {
+      "review_id": "review_00261",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5619348287582397,
+        0.007173566613346338,
+        0.41946473717689514,
+        0.011426887474954128
+      ]
+    },
+    {
+      "review_id": "review_00262",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "liv",
+      "probabilities": [
+        0.30508702993392944,
+        0.016824746504426003,
+        0.6714046001434326,
+        0.006683616898953915
+      ]
+    },
+    {
+      "review_id": "review_00263",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7380349636077881,
+        0.0036403178237378597,
+        0.2522727847099304,
+        0.006051931995898485
+      ]
+    },
+    {
+      "review_id": "review_00264",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8734667897224426,
+        0.0034381430596113205,
+        0.1086311861872673,
+        0.014463849365711212
+      ]
+    },
+    {
+      "review_id": "review_00265",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "liv",
+      "probabilities": [
+        0.3423367142677307,
+        0.0049451603554189205,
+        0.586348295211792,
+        0.06636978685855865
+      ]
+    },
+    {
+      "review_id": "review_00266",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7746455669403076,
+        0.011469079181551933,
+        0.2058860808610916,
+        0.007999315857887268
+      ]
+    },
+    {
+      "review_id": "review_00267",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6604998111724854,
+        0.0037876986898481846,
+        0.3117932677268982,
+        0.023919207975268364
+      ]
+    },
+    {
+      "review_id": "review_00268",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7452713847160339,
+        0.0061235749162733555,
+        0.2364398092031479,
+        0.012165253050625324
+      ]
+    },
+    {
+      "review_id": "review_00269",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.733224630355835,
+        0.007296934723854065,
+        0.17845773696899414,
+        0.08102066814899445
+      ]
+    },
+    {
+      "review_id": "review_00270",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6052072048187256,
+        0.010809464380145073,
+        0.30736643075942993,
+        0.07661690562963486
+      ]
+    },
+    {
+      "review_id": "review_00271",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6264542937278748,
+        0.0025128009729087353,
+        0.36324241757392883,
+        0.007790492847561836
+      ]
+    },
+    {
+      "review_id": "review_00272",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7664757966995239,
+        0.003593254601582885,
+        0.20593366026878357,
+        0.02399725280702114
+      ]
+    },
+    {
+      "review_id": "review_00273",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "liv",
+      "probabilities": [
+        0.28310686349868774,
+        0.005933352746069431,
+        0.7018922567367554,
+        0.009067495353519917
+      ]
+    },
+    {
+      "review_id": "review_00274",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8525445461273193,
+        0.005471385084092617,
+        0.08717883378267288,
+        0.054805245250463486
+      ]
+    },
+    {
+      "review_id": "review_00275",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5452653169631958,
+        0.027128688991069794,
+        0.1593431830406189,
+        0.2682628333568573
+      ]
+    },
+    {
+      "review_id": "review_00276",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5967336893081665,
+        0.006272769067436457,
+        0.09667377918958664,
+        0.30031973123550415
+      ]
+    },
+    {
+      "review_id": "review_00277",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.801978349685669,
+        0.018506519496440887,
+        0.12939295172691345,
+        0.05012216791510582
+      ]
+    },
+    {
+      "review_id": "review_00278",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "liv",
+      "probabilities": [
+        0.2577091157436371,
+        0.007733781822025776,
+        0.5976366400718689,
+        0.13692045211791992
+      ]
+    },
+    {
+      "review_id": "review_00279",
+      "product_id": "prod_05",
+      "ground_truth": "irrelevant",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5931862592697144,
+        0.019011111930012703,
+        0.12758642435073853,
+        0.26021623611450195
+      ]
+    },
+    {
+      "review_id": "review_00280",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7802866101264954,
+        0.0025242003612220287,
+        0.11088722199201584,
+        0.10630198568105698
+      ]
+    },
+    {
+      "review_id": "review_00281",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5527517199516296,
+        0.009779511950910091,
+        0.14984293282032013,
+        0.28762581944465637
+      ]
+    },
+    {
+      "review_id": "review_00282",
+      "product_id": "prod_05",
+      "ground_truth": "deceptive",
+      "prediction": "liv",
+      "probabilities": [
+        0.2575603127479553,
+        0.1555517315864563,
+        0.5224852561950684,
+        0.0644027516245842
+      ]
+    },
+    {
+      "review_id": "review_00283",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "liv",
+      "probabilities": [
+        0.35098618268966675,
+        0.050200749188661575,
+        0.5142459273338318,
+        0.0845671072602272
+      ]
+    },
+    {
+      "review_id": "review_00284",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7966536283493042,
+        0.00491682905703783,
+        0.16548874974250793,
+        0.032940853387117386
+      ]
+    },
+    {
+      "review_id": "review_00285",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.603114128112793,
+        0.005151967518031597,
+        0.34491726756095886,
+        0.046816688030958176
+      ]
+    },
+    {
+      "review_id": "review_00286",
+      "product_id": "prod_05",
+      "ground_truth": "irrelevant",
+      "prediction": "irrelevant",
+      "probabilities": [
+        0.1244446337223053,
+        0.01117681059986353,
+        0.30163952708244324,
+        0.5627390742301941
+      ]
+    },
+    {
+      "review_id": "review_00287",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7327378988265991,
+        0.006850050762295723,
+        0.18284548819065094,
+        0.07756655663251877
+      ]
+    },
+    {
+      "review_id": "review_00288",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6711536049842834,
+        0.0034081730991601944,
+        0.25424131751060486,
+        0.07119692862033844
+      ]
+    },
+    {
+      "review_id": "review_00289",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7129549980163574,
+        0.004123678430914879,
+        0.1773446947336197,
+        0.10557665675878525
+      ]
+    },
+    {
+      "review_id": "review_00290",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5743808746337891,
+        0.0018499379511922598,
+        0.2870205342769623,
+        0.13674864172935486
+      ]
+    },
+    {
+      "review_id": "review_00291",
+      "product_id": "prod_05",
+      "ground_truth": "deceptive",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6065853834152222,
+        0.006203544791787863,
+        0.2871078848838806,
+        0.10010319203138351
+      ]
+    },
+    {
+      "review_id": "review_00292",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5952937602996826,
+        0.002918702084571123,
+        0.2622303366661072,
+        0.13955722749233246
+      ]
+    },
+    {
+      "review_id": "review_00293",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7532826662063599,
+        0.015214630402624607,
+        0.13632403314113617,
+        0.09517863392829895
+      ]
+    },
+    {
+      "review_id": "review_00294",
+      "product_id": "prod_05",
+      "ground_truth": "irrelevant",
+      "prediction": "irrelevant",
+      "probabilities": [
+        0.014813900925219059,
+        0.007770320400595665,
+        0.1831061691045761,
+        0.7943096160888672
+      ]
+    },
+    {
+      "review_id": "review_00295",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7776888608932495,
+        0.027634311467409134,
+        0.14616145193576813,
+        0.04851539805531502
+      ]
+    },
+    {
+      "review_id": "review_00296",
+      "product_id": "prod_05",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.4818703532218933,
+        0.007931658066809177,
+        0.46687185764312744,
+        0.043326184153556824
+      ]
+    },
+    {
+      "review_id": "review_00297",
+      "product_id": "prod_05",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5612977147102356,
+        0.007780415005981922,
+        0.3674343526363373,
+        0.06348755210638046
+      ]
+    },
+    {
+      "review_id": "review_00298",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.9064860343933105,
+        0.0007268753834068775,
+        0.0853796973824501,
+        0.007407425437122583
+      ]
+    },
+    {
+      "review_id": "review_00299",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8798074126243591,
+        0.0037183426320552826,
+        0.11109242588281631,
+        0.005381889641284943
+      ]
+    },
+    {
+      "review_id": "review_00300",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.906399130821228,
+        0.00203263689763844,
+        0.08425813168287277,
+        0.007310120388865471
+      ]
+    },
+    {
+      "review_id": "review_00301",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.9340834021568298,
+        0.0010168753797188401,
+        0.06178225576877594,
+        0.0031175047624856234
+      ]
+    },
+    {
+      "review_id": "review_00302",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8860507011413574,
+        0.002474522218108177,
+        0.10257545113563538,
+        0.008899301290512085
+      ]
+    },
+    {
+      "review_id": "review_00303",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8647282719612122,
+        0.002994931535795331,
+        0.1268720030784607,
+        0.00540481461212039
+      ]
+    },
+    {
+      "review_id": "review_00304",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8840020895004272,
+        0.00560325151309371,
+        0.09992958605289459,
+        0.010465077124536037
+      ]
+    },
+    {
+      "review_id": "review_00305",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7970556020736694,
+        0.0026958975940942764,
+        0.18277175724506378,
+        0.017476748675107956
+      ]
+    },
+    {
+      "review_id": "review_00306",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.927946150302887,
+        0.0010951173026114702,
+        0.06755015254020691,
+        0.0034085502848029137
+      ]
+    },
+    {
+      "review_id": "review_00307",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8419572710990906,
+        0.004001081921160221,
+        0.1484699845314026,
+        0.005571624729782343
+      ]
+    },
+    {
+      "review_id": "review_00308",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7950109839439392,
+        0.002326713874936104,
+        0.19490894675254822,
+        0.007753369398415089
+      ]
+    },
+    {
+      "review_id": "review_00309",
+      "product_id": "prod_06",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8003132939338684,
+        0.0013740091817453504,
+        0.1924680471420288,
+        0.0058446223847568035
+      ]
+    },
+    {
+      "review_id": "review_00310",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8681240677833557,
+        0.0031603777315467596,
+        0.12102728337049484,
+        0.007688277401030064
+      ]
+    },
+    {
+      "review_id": "review_00311",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6248533725738525,
+        0.025457121431827545,
+        0.3130652904510498,
+        0.03662418574094772
+      ]
+    },
+    {
+      "review_id": "review_00312",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5360799431800842,
+        0.027715187519788742,
+        0.38044023513793945,
+        0.05576464906334877
+      ]
+    },
+    {
+      "review_id": "review_00313",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8292388319969177,
+        0.0032404621597379446,
+        0.16130875051021576,
+        0.006211993750184774
+      ]
+    },
+    {
+      "review_id": "review_00314",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.846784234046936,
+        0.0029021145310252905,
+        0.14446602761745453,
+        0.005847657565027475
+      ]
+    },
+    {
+      "review_id": "review_00315",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7076192498207092,
+        0.004038008861243725,
+        0.2788647711277008,
+        0.009477958083152771
+      ]
+    },
+    {
+      "review_id": "review_00316",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.700501024723053,
+        0.022486811503767967,
+        0.2574872672557831,
+        0.01952490024268627
+      ]
+    },
+    {
+      "review_id": "review_00317",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7953758239746094,
+        0.005912022199481726,
+        0.1923600733280182,
+        0.0063520772382617
+      ]
+    },
+    {
+      "review_id": "review_00318",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7020409107208252,
+        0.0029602088034152985,
+        0.2806430459022522,
+        0.01435588113963604
+      ]
+    },
+    {
+      "review_id": "review_00319",
+      "product_id": "prod_06",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6051318049430847,
+        0.005853917449712753,
+        0.33115261793136597,
+        0.057861682027578354
+      ]
+    },
+    {
+      "review_id": "review_00320",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6717112064361572,
+        0.0025650535244494677,
+        0.31263431906700134,
+        0.01308937557041645
+      ]
+    },
+    {
+      "review_id": "review_00321",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7265830636024475,
+        0.0033690498676151037,
+        0.2589738070964813,
+        0.011074051260948181
+      ]
+    },
+    {
+      "review_id": "review_00322",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "liv",
+      "probabilities": [
+        0.38859784603118896,
+        0.008081987500190735,
+        0.5692732334136963,
+        0.0340469554066658
+      ]
+    },
+    {
+      "review_id": "review_00323",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6874933838844299,
+        0.002221958013251424,
+        0.30231308937072754,
+        0.007971560582518578
+      ]
+    },
+    {
+      "review_id": "review_00324",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8778614401817322,
+        0.0015282726380974054,
+        0.10917774587869644,
+        0.011432494036853313
+      ]
+    },
+    {
+      "review_id": "review_00325",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6867926120758057,
+        0.007470115087926388,
+        0.28770729899406433,
+        0.018029985949397087
+      ]
+    },
+    {
+      "review_id": "review_00326",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7390655279159546,
+        0.008857869543135166,
+        0.22452567517757416,
+        0.027550963684916496
+      ]
+    },
+    {
+      "review_id": "review_00327",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8586061000823975,
+        0.005055833142250776,
+        0.12175524234771729,
+        0.014582875184714794
+      ]
+    },
+    {
+      "review_id": "review_00328",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6888504028320312,
+        0.0020910862367600203,
+        0.3022805452346802,
+        0.006777970120310783
+      ]
+    },
+    {
+      "review_id": "review_00329",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6753390431404114,
+        0.0015479308785870671,
+        0.27026045322418213,
+        0.05285252258181572
+      ]
+    },
+    {
+      "review_id": "review_00330",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6026085615158081,
+        0.004714739974588156,
+        0.3779943287372589,
+        0.014682394452393055
+      ]
+    },
+    {
+      "review_id": "review_00331",
+      "product_id": "prod_06",
+      "ground_truth": "liv",
+      "prediction": "liv",
+      "probabilities": [
+        0.4383843243122101,
+        0.0018510675290599465,
+        0.5551077127456665,
+        0.004656912758946419
+      ]
+    },
+    {
+      "review_id": "review_00332",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7050665616989136,
+        0.0024155566934496164,
+        0.26545649766921997,
+        0.02706136181950569
+      ]
+    },
+    {
+      "review_id": "review_00333",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8437279462814331,
+        0.004238518420606852,
+        0.13391976058483124,
+        0.018113765865564346
+      ]
+    },
+    {
+      "review_id": "review_00334",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6367120146751404,
+        0.001918139518238604,
+        0.3183978199958801,
+        0.042972054332494736
+      ]
+    },
+    {
+      "review_id": "review_00335",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.4610362946987152,
+        0.004906965885311365,
+        0.2892119586467743,
+        0.24484482407569885
+      ]
+    },
+    {
+      "review_id": "review_00336",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7980058789253235,
+        0.004391207359731197,
+        0.15346311032772064,
+        0.04413982480764389
+      ]
+    },
+    {
+      "review_id": "review_00337",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7695740461349487,
+        0.004824464675039053,
+        0.11362612247467041,
+        0.11197533458471298
+      ]
+    },
+    {
+      "review_id": "review_00338",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6635492444038391,
+        0.0024388760793954134,
+        0.21906931698322296,
+        0.11494259536266327
+      ]
+    },
+    {
+      "review_id": "review_00339",
+      "product_id": "prod_06",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.46761104464530945,
+        0.02313998155295849,
+        0.1068938672542572,
+        0.4023551344871521
+      ]
+    },
+    {
+      "review_id": "review_00340",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6586945652961731,
+        0.013850514777004719,
+        0.2466294765472412,
+        0.08082539588212967
+      ]
+    },
+    {
+      "review_id": "review_00341",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8399125337600708,
+        0.0037698112428188324,
+        0.08166608959436417,
+        0.07465153187513351
+      ]
+    },
+    {
+      "review_id": "review_00342",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6927041411399841,
+        0.0026058522053062916,
+        0.19494937360286713,
+        0.10974058508872986
+      ]
+    },
+    {
+      "review_id": "review_00343",
+      "product_id": "prod_06",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6551321148872375,
+        0.034343015402555466,
+        0.19911615550518036,
+        0.11140872538089752
+      ]
+    },
+    {
+      "review_id": "review_00344",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8161047101020813,
+        0.002174051944166422,
+        0.14130428433418274,
+        0.04041694849729538
+      ]
+    },
+    {
+      "review_id": "review_00345",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6954461336135864,
+        0.011633386835455894,
+        0.16329479217529297,
+        0.12962572276592255
+      ]
+    },
+    {
+      "review_id": "review_00346",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6686082482337952,
+        0.008276406675577164,
+        0.31051284074783325,
+        0.012602483853697777
+      ]
+    },
+    {
+      "review_id": "review_00347",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7254314422607422,
+        0.0032219020649790764,
+        0.18885774910449982,
+        0.08248888701200485
+      ]
+    },
+    {
+      "review_id": "review_00348",
+      "product_id": "prod_06",
+      "ground_truth": "irrelevant",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6659149527549744,
+        0.008329352363944054,
+        0.22358611226081848,
+        0.10216953605413437
+      ]
+    },
+    {
+      "review_id": "review_00349",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7540290355682373,
+        0.0015565374633297324,
+        0.09809787571430206,
+        0.14631648361682892
+      ]
+    },
+    {
+      "review_id": "review_00350",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7061604857444763,
+        0.002350761089473963,
+        0.25728049874305725,
+        0.03420824930071831
+      ]
+    },
+    {
+      "review_id": "review_00351",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.4746255576610565,
+        0.0059382617473602295,
+        0.44251200556755066,
+        0.0769241452217102
+      ]
+    },
+    {
+      "review_id": "review_00352",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7086957693099976,
+        0.01407060120254755,
+        0.15264970064163208,
+        0.12458394467830658
+      ]
+    },
+    {
+      "review_id": "review_00353",
+      "product_id": "prod_06",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8187664747238159,
+        0.003439472522586584,
+        0.13884951174259186,
+        0.03894451633095741
+      ]
+    },
+    {
+      "review_id": "review_00354",
+      "product_id": "prod_06",
+      "ground_truth": "deceptive",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6278828978538513,
+        0.004089432768523693,
+        0.1696159690618515,
+        0.19841168820858002
+      ]
+    },
+    {
+      "review_id": "review_00355",
+      "product_id": "prod_06",
+      "ground_truth": "irrelevant",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6697297692298889,
+        0.011020231992006302,
+        0.13367557525634766,
+        0.18557439744472504
+      ]
+    },
+    {
+      "review_id": "review_00356",
+      "product_id": "prod_06",
+      "ground_truth": "deceptive",
+      "prediction": "liv",
+      "probabilities": [
+        0.2894528806209564,
+        0.02398083545267582,
+        0.3853769898414612,
+        0.3011893033981323
+      ]
+    },
+    {
+      "review_id": "review_00357",
+      "product_id": "prod_06",
+      "ground_truth": "irrelevant",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6952696442604065,
+        0.02280532754957676,
+        0.214982271194458,
+        0.06694278120994568
+      ]
+    },
+    {
+      "review_id": "review_00894",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.9192419052124023,
+        0.0012745008571073413,
+        0.0731382742524147,
+        0.006345376372337341
+      ]
+    },
+    {
+      "review_id": "review_00895",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7229642868041992,
+        0.003359823254868388,
+        0.2347610890865326,
+        0.03891482949256897
+      ]
+    },
+    {
+      "review_id": "review_00896",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5157379508018494,
+        0.030465612187981606,
+        0.44628551602363586,
+        0.0075109549798071384
+      ]
+    },
+    {
+      "review_id": "review_00897",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.9076704978942871,
+        0.0009820254053920507,
+        0.08284447342157364,
+        0.008502974174916744
+      ]
+    },
+    {
+      "review_id": "review_00898",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "liv",
+      "probabilities": [
+        0.41509631276130676,
+        0.051838625222444534,
+        0.5246879458427429,
+        0.008377143181860447
+      ]
+    },
+    {
+      "review_id": "review_00899",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.841634213924408,
+        0.0020453622564673424,
+        0.1530686914920807,
+        0.003251690650358796
+      ]
+    },
+    {
+      "review_id": "review_00900",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7888662219047546,
+        0.0064356159418821335,
+        0.19957901537418365,
+        0.0051190853118896484
+      ]
+    },
+    {
+      "review_id": "review_00901",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.513276994228363,
+        0.005788546986877918,
+        0.4749619662761688,
+        0.005972523242235184
+      ]
+    },
+    {
+      "review_id": "review_00902",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8841440081596375,
+        0.002611464122310281,
+        0.10801192373037338,
+        0.005232652649283409
+      ]
+    },
+    {
+      "review_id": "review_00903",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8249236345291138,
+        0.00478614866733551,
+        0.15764902532100677,
+        0.012641200795769691
+      ]
+    },
+    {
+      "review_id": "review_00904",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8753564953804016,
+        0.0018025659956037998,
+        0.10799791663885117,
+        0.014843032695353031
+      ]
+    },
+    {
+      "review_id": "review_00905",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7665789723396301,
+        0.0026485275011509657,
+        0.2202022522687912,
+        0.010570187121629715
+      ]
+    },
+    {
+      "review_id": "review_00906",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.627375602722168,
+        0.0032923000399023294,
+        0.36059194803237915,
+        0.008740161545574665
+      ]
+    },
+    {
+      "review_id": "review_00907",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6490113735198975,
+        0.07414259016513824,
+        0.27062752842903137,
+        0.006218519993126392
+      ]
+    },
+    {
+      "review_id": "review_00908",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6402797102928162,
+        0.006197662092745304,
+        0.3479687571525574,
+        0.005553890019655228
+      ]
+    },
+    {
+      "review_id": "review_00909",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7115370035171509,
+        0.002112598856911063,
+        0.27381131052970886,
+        0.012539118528366089
+      ]
+    },
+    {
+      "review_id": "review_00910",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7168489694595337,
+        0.0026370843406766653,
+        0.27486157417297363,
+        0.0056523545645177364
+      ]
+    },
+    {
+      "review_id": "review_00911",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6007133722305298,
+        0.008112349547445774,
+        0.36438387632369995,
+        0.026790382340550423
+      ]
+    },
+    {
+      "review_id": "review_00912",
+      "product_id": "prod_16",
+      "ground_truth": "liv",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6296870112419128,
+        0.03934911638498306,
+        0.3241904675960541,
+        0.006773399189114571
+      ]
+    },
+    {
+      "review_id": "review_00913",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8492770195007324,
+        0.0017988909967243671,
+        0.12370093911886215,
+        0.025223178789019585
+      ]
+    },
+    {
+      "review_id": "review_00914",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.608848512172699,
+        0.005550931673496962,
+        0.37287259101867676,
+        0.012727965600788593
+      ]
+    },
+    {
+      "review_id": "review_00915",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6641026139259338,
+        0.0025228194426745176,
+        0.32514312863349915,
+        0.00823147501796484
+      ]
+    },
+    {
+      "review_id": "review_00916",
+      "product_id": "prod_16",
+      "ground_truth": "liv",
+      "prediction": "liv",
+      "probabilities": [
+        0.4014701247215271,
+        0.003662931500002742,
+        0.5828235149383545,
+        0.012043406255543232
+      ]
+    },
+    {
+      "review_id": "review_00917",
+      "product_id": "prod_16",
+      "ground_truth": "liv",
+      "prediction": "liv",
+      "probabilities": [
+        0.36615708470344543,
+        0.003346357960253954,
+        0.6245128512382507,
+        0.005983761511743069
+      ]
+    },
+    {
+      "review_id": "review_00918",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6045584082603455,
+        0.013961473479866982,
+        0.3354139029979706,
+        0.04606624320149422
+      ]
+    },
+    {
+      "review_id": "review_00919",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7625748515129089,
+        0.005350935738533735,
+        0.20031169056892395,
+        0.03176248446106911
+      ]
+    },
+    {
+      "review_id": "review_00920",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "liv",
+      "probabilities": [
+        0.48650357127189636,
+        0.0020036716014146805,
+        0.4872150719165802,
+        0.024277659133076668
+      ]
+    },
+    {
+      "review_id": "review_00921",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5253976583480835,
+        0.005035166162997484,
+        0.450112521648407,
+        0.019454654306173325
+      ]
+    },
+    {
+      "review_id": "review_00922",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5277481079101562,
+        0.005576310213655233,
+        0.45359331369400024,
+        0.013082304038107395
+      ]
+    },
+    {
+      "review_id": "review_00923",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6568572521209717,
+        0.0010623398702591658,
+        0.3246689438819885,
+        0.017411479726433754
+      ]
+    },
+    {
+      "review_id": "review_00924",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5994207859039307,
+        0.0521678552031517,
+        0.28879356384277344,
+        0.05961780250072479
+      ]
+    },
+    {
+      "review_id": "review_00925",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6765995025634766,
+        0.0031699046958237886,
+        0.2855518162250519,
+        0.03467873856425285
+      ]
+    },
+    {
+      "review_id": "review_00926",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "liv",
+      "probabilities": [
+        0.3800225555896759,
+        0.0015041913138702512,
+        0.609697699546814,
+        0.008775552734732628
+      ]
+    },
+    {
+      "review_id": "review_00927",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.771331787109375,
+        0.0016090666176751256,
+        0.20699258148670197,
+        0.020066598430275917
+      ]
+    },
+    {
+      "review_id": "review_00928",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5813541412353516,
+        0.0076893907971680164,
+        0.27945756912231445,
+        0.13149888813495636
+      ]
+    },
+    {
+      "review_id": "review_00929",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5811018943786621,
+        0.009173127822577953,
+        0.37701958417892456,
+        0.032705385237932205
+      ]
+    },
+    {
+      "review_id": "review_00930",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5826261043548584,
+        0.00886133499443531,
+        0.1977873146533966,
+        0.21072527766227722
+      ]
+    },
+    {
+      "review_id": "review_00931",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5957489609718323,
+        0.0020658078137785196,
+        0.3586862087249756,
+        0.04349907487630844
+      ]
+    },
+    {
+      "review_id": "review_00932",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7703598737716675,
+        0.008769405074417591,
+        0.17854121327400208,
+        0.04232948645949364
+      ]
+    },
+    {
+      "review_id": "review_00933",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.833397626876831,
+        0.005141125991940498,
+        0.13454569876194,
+        0.026915576308965683
+      ]
+    },
+    {
+      "review_id": "review_00934",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5505699515342712,
+        0.0013663314748555422,
+        0.42572784423828125,
+        0.022335898131132126
+      ]
+    },
+    {
+      "review_id": "review_00935",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7738291025161743,
+        0.0013254660880193114,
+        0.09795176237821579,
+        0.12689368426799774
+      ]
+    },
+    {
+      "review_id": "review_00936",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7260804176330566,
+        0.005359686445444822,
+        0.1743626445531845,
+        0.09419725835323334
+      ]
+    },
+    {
+      "review_id": "review_00937",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6265668272972107,
+        0.007120328489691019,
+        0.235629141330719,
+        0.13068370521068573
+      ]
+    },
+    {
+      "review_id": "review_00938",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.71126389503479,
+        0.006607650313526392,
+        0.2331034243106842,
+        0.049025047570466995
+      ]
+    },
+    {
+      "review_id": "review_00939",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6830055713653564,
+        0.01238803006708622,
+        0.23959949612617493,
+        0.06500688940286636
+      ]
+    },
+    {
+      "review_id": "review_00940",
+      "product_id": "prod_16",
+      "ground_truth": "irrelevant",
+      "prediction": "authentic",
+      "probabilities": [
+        0.8028234839439392,
+        0.0016964153619483113,
+        0.16594073176383972,
+        0.0295393243432045
+      ]
+    },
+    {
+      "review_id": "review_00941",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6226786971092224,
+        0.021554773673415184,
+        0.19749034941196442,
+        0.15827614068984985
+      ]
+    },
+    {
+      "review_id": "review_00942",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7235091328620911,
+        0.0027196018490940332,
+        0.1670173704624176,
+        0.10675392299890518
+      ]
+    },
+    {
+      "review_id": "review_00943",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.810763955116272,
+        0.0019167769933119416,
+        0.16036050021648407,
+        0.026958825066685677
+      ]
+    },
+    {
+      "review_id": "review_00944",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6532531380653381,
+        0.002623573411256075,
+        0.21604689955711365,
+        0.12807638943195343
+      ]
+    },
+    {
+      "review_id": "review_00945",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5787027478218079,
+        0.0031144788954406977,
+        0.2609855830669403,
+        0.15719717741012573
+      ]
+    },
+    {
+      "review_id": "review_00946",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.7246119976043701,
+        0.0017312688287347555,
+        0.1519840657711029,
+        0.12167263776063919
+      ]
+    },
+    {
+      "review_id": "review_00947",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6502233743667603,
+        0.0016502211801707745,
+        0.2497970312833786,
+        0.0983293429017067
+      ]
+    },
+    {
+      "review_id": "review_00948",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.48511260747909546,
+        0.0025721981655806303,
+        0.4596530795097351,
+        0.052662067115306854
+      ]
+    },
+    {
+      "review_id": "review_00949",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6678777933120728,
+        0.0029313203413039446,
+        0.23227328062057495,
+        0.09691762924194336
+      ]
+    },
+    {
+      "review_id": "review_00950",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.5875165462493896,
+        0.006182512734085321,
+        0.32435476779937744,
+        0.08194612711668015
+      ]
+    },
+    {
+      "review_id": "review_00951",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6666333675384521,
+        0.006109675392508507,
+        0.17365828156471252,
+        0.1535986214876175
+      ]
+    },
+    {
+      "review_id": "review_00952",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6519002914428711,
+        0.005912952125072479,
+        0.1884855031967163,
+        0.1537012755870819
+      ]
+    },
+    {
+      "review_id": "review_00953",
+      "product_id": "prod_16",
+      "ground_truth": "authentic",
+      "prediction": "authentic",
+      "probabilities": [
+        0.6903795599937439,
+        0.0035915644839406013,
+        0.19638291001319885,
+        0.10964594036340714
+      ]
+    }
+  ]
+}
